@@ -1,0 +1,28 @@
+---
+title: Interactive checks
+description: Add a small keyboard-operable self-check with useful feedback.
+---
+
+Use a self-check when readers need to apply a concept, compare choices, and learn why an answer works. Keep the explanation in the page so the lesson remains useful if JavaScript does not run.
+
+## Example
+
+import ScenarioCheck from '../../../components/ScenarioCheck.astro';
+
+<ScenarioCheck
+  id="release-check"
+  question="A documentation change is ready to publish. What is the most useful next step?"
+  answer="preview"
+  correctFeedback="Correct. Preview the built site and inspect the pages that changed before publishing."
+  options={[
+    { value: 'publish', label: 'Publish immediately because the source file saved successfully.', feedback: 'Saving confirms the file changed, but not that the built page is correct.' },
+    { value: 'preview', label: 'Build and preview the site, then inspect the changed pages.', feedback: 'Correct. A preview checks the result readers will receive.' },
+    { value: 'rewrite', label: 'Rewrite the whole documentation site before publishing.', feedback: 'That adds work without checking this change.' },
+  ]}
+/>
+
+## Use and remove
+
+The component uses native radio inputs in a fieldset, provides a visible focus treatment, and announces feedback through a polite live region. Its `<details>` explanation is available without JavaScript. Keep questions low-stakes and give specific feedback for each choice.
+
+To remove this example, delete the import and component instance above, then remove `src/components/ScenarioCheck.astro` and the related test. No extra package is needed for the component.

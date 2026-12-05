@@ -1,0 +1,20 @@
+---
+title: Quality checks
+description: Catch common link and interaction problems without treating automation as proof of accessibility.
+---
+
+The starter includes two layers of automated checks, plus a small Search override to keep its visible label in the accessible name at desktop and mobile widths. They help catch regressions while leaving important human review in place.
+
+## Link validation
+
+`starlight-links-validator` runs as part of the Astro build and reports invalid root-based internal links. Relative links are left to the browser checks because the starter uses them to work both at a local site root and under GitHub Pages' repository path. The validator does not establish that an external source is current, accurate, or appropriate.
+
+## Browser and accessibility checks
+
+Playwright runs the browser suite against a local Astro server. The sample suite checks relative page navigation, the self-check's keyboard behavior, Axe's WCAG A/AA rule sets on the sample page, and narrow viewport overflow. Axe can find some machine-detectable issues; it cannot certify WCAG conformance or judge whether content, captions, or alternative text are helpful.
+
+After automated checks, manually review keyboard navigation, visible focus, zoom, browser theme preference, narrow and wide layouts, and the accuracy of media captions and transcripts.
+
+## Remove the checks
+
+If you do not need them, remove `starlight-links-validator` from `astro.config.mjs` and `package.json`. Remove Playwright and Axe from `package.json`, along with `playwright.config.mjs` and `tests/browser/`. To restore Starlight's default Search component, remove the `Search` override from `astro.config.mjs` and delete `src/components/AccessibleSearch.astro`. Keep checks that protect workflows readers rely on.

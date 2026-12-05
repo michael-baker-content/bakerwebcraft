@@ -1,0 +1,33 @@
+---
+title: Documentation Starter
+description: A clean Starlight foundation with optional accessible extensions.
+template: splash
+hero:
+  tagline: Start with docs. Add only the extensions that help your readers.
+  actions:
+    - text: Set up your project
+      link: getting-started/
+      icon: right-arrow
+    - text: Explore extensions
+      link: extensions/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+This starter keeps Starlight's familiar documentation experience at the center. Write a page in Markdown, use built-in components when they fit, and add the optional examples only when your project needs them.
+
+## A small documentation workflow
+
+1. **Explain the task.** Give readers a clear first step and tell them what success looks like.
+2. **Add context.** Use a diagram, screenshot, or short example when prose alone is hard to follow.
+3. **Check the path.** Validate links and try important interactions with a keyboard and a narrow viewport.
+
+<CardGrid stagger>
+  <Card title="Keep the baseline" icon="document">
+    Starlight provides navigation, search, a theme switcher, accessible page structure, and Markdown authoring.
+  </Card>
+  <Card title="Add useful extensions" icon="puzzle">
+    The extension pages show small, independent examples. Each explains when it helps and how to remove it.
+  </Card>
+</CardGrid>

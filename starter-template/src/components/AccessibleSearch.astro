@@ -1,0 +1,30 @@
+---
+import Search from '@astrojs/starlight/components/Search.astro';
+---
+
+<Search />
+
+<script>
+  const updateAccessibleName = () => {
+    const button = document.querySelector<HTMLButtonElement>('site-search button[data-open-modal]');
+    const labelElement = button?.querySelector<HTMLSpanElement>('span');
+    const shortcutElement = button?.querySelector<HTMLElement>('kbd');
+    const label = labelElement?.textContent?.trim();
+
+    if (!button || !labelElement || !label) return;
+
+    // Keep the keyboard shortcut out of the name; it is also exposed via aria-keyshortcuts.
+    shortcutElement?.setAttribute('aria-hidden', 'true');
+
+    if (getComputedStyle(labelElement).display === 'none') {
+      labelElement.setAttribute('aria-hidden', 'true');
+      button.setAttribute('aria-label', label);
+    } else {
+      labelElement.removeAttribute('aria-hidden');
+      button.removeAttribute('aria-label');
+    }
+  };
+
+  updateAccessibleName();
+  window.addEventListener('resize', updateAccessibleName);
+</script>

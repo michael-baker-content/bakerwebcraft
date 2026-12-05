@@ -1,0 +1,15 @@
+---
+title: Optional extensions
+description: A map of the starter's add-on examples and their removal paths.
+---
+
+Starlight remains the foundation. These examples add specific capabilities and can be adopted independently.
+
+| Extension | Use it when | Main files |
+| --- | --- | --- |
+| [Interactive checks](./interactive-checks/) | A reader benefits from applying a decision rule and getting immediate feedback. | `ScenarioCheck.astro`, its MDX example, and one browser test. |
+| [Accessible media](./accessible-media/) | A video is useful alongside written instructions and a verified transcript can be supplied. | `AccessibleVideo.astro` and the YouTube embed dependency. |
+| [Images and figures](./images-and-figures/) | Readers need to inspect a UI capture or other detailed image. | `ScreenshotFigure.astro` and your own image assets. |
+| [Quality checks](./quality-checks/) | Broken links, keyboard behavior, or accessibility regressions would be costly. | `astro.config.mjs`, Playwright config, and browser tests. |
+
+Remove a feature by removing its component import and usage, its browser test, and dependencies used only by that feature. Keep ordinary instructional text available without JavaScript.

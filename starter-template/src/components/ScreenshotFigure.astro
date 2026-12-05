@@ -1,0 +1,102 @@
+---
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+interface Props {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+const { src, alt, caption } = Astro.props;
+const imageAvailable = existsSync(fileURLToPath(new URL(`../../public${src}`, import.meta.url)));
+---
+
+{imageAvailable && (
+  <figure class="screenshot-figure">
+    <details class="screenshot-disclosure">
+      <summary>
+        <span class="screenshot-preview">
+          <img src={src} alt={alt} loading="lazy" />
+        </span>
+        <span class="screenshot-action">
+          <span class="action-closed">Open image larger</span>
+          <span class="action-open">Close enlarged image</span>
+        </span>
+      </summary>
+    </details>
+    <figcaption>{caption}</figcaption>
+  </figure>
+)}
+
+<style>
+  .screenshot-figure {
+    margin-block: 1.5rem;
+  }
+
+  .screenshot-disclosure summary {
+    display: grid;
+    justify-items: start;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem;
+    background: var(--sl-color-bg);
+    cursor: zoom-in;
+  }
+
+  .screenshot-disclosure summary:focus-visible {
+    outline: 3px solid var(--sl-color-accent);
+    outline-offset: 3px;
+  }
+
+  .screenshot-preview {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-height: 16rem;
+    overflow: hidden;
+    border-radius: 0.4rem;
+    background: var(--sl-color-gray-6);
+  }
+
+  .screenshot-preview img {
+    display: block;
+    width: 100%;
+    max-height: 16rem;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .screenshot-action {
+    color: var(--sl-color-text-accent);
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .action-open,
+  .screenshot-disclosure[open] .action-closed {
+    display: none;
+  }
+
+  .screenshot-disclosure[open] .action-open {
+    display: inline;
+  }
+
+  .screenshot-disclosure[open] summary {
+    cursor: zoom-out;
+  }
+
+  .screenshot-disclosure[open] .screenshot-preview,
+  .screenshot-disclosure[open] .screenshot-preview img {
+    max-height: none;
+  }
+
+  .screenshot-figure figcaption {
+    margin-block-start: 0.5rem;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+  }
+</style>

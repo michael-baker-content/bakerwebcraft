@@ -1,0 +1,33 @@
+---
+title: Accessible video and audio
+description: Pair third-party media with clear labels, caption status, source links, and transcripts.
+---
+
+Only embed media that adds something to the written lesson. Keep the key instructions in text, check caption accuracy against the audio, and provide a transcript that includes meaningful non-speech audio when needed. If you cannot verify captions, say so clearly.
+
+## Example usage
+
+The component wraps a YouTube player that does not load the full iframe until the reader activates it. Supply a real video ID and source URL for your own project; the values below are instructional placeholders.
+
+```mdx
+import AccessibleVideo from '../../../components/AccessibleVideo.astro';
+
+<AccessibleVideo
+  id="YOUR_VIDEO_ID"
+  title="Descriptive title for this video"
+  playLabel="Play: descriptive title for this video"
+  sourceUrl="https://www.youtube.com/watch?v=YOUR_VIDEO_ID"
+  captionStatus="unverified"
+  placeholder
+>
+  <Fragment slot="transcript">
+    Add a transcript you have reviewed against the recording.
+  </Fragment>
+</AccessibleVideo>
+```
+
+Set `captionStatus` to `reviewed` only after checking the captions. Add `captionLanguage` to suggest a language to the player without forcing captions on or changing a viewer's choice. Use `unavailable` when no caption track exists.
+
+## Use and remove
+
+The source link provides a fallback if the embed cannot be played. The component does not make inaccessible video accessible by itself: transcript and caption quality depend on the material you provide. To remove this feature, delete its component and usages, then uninstall `@astro-community/astro-embed-youtube`.
