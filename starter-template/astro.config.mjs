@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
@@ -5,6 +6,11 @@ import starlightLinksValidator from 'starlight-links-validator';
 export default defineConfig({
   site: process.env.SITE || 'https://example.com',
   base: process.env.BASE_PATH || '/',
+  vite: {
+    // Keep Vite's env transform scoped to this nested starter instead of discovering
+    // the live course's tsconfig above this project directory in CI.
+    tsconfig: fileURLToPath(new URL('./tsconfig.json', import.meta.url)),
+  },
   integrations: [
     starlight({
       title: 'Documentation Starter',
