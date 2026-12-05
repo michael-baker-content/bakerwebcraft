@@ -4,6 +4,7 @@ import starlightLinksValidator from 'starlight-links-validator';
 import starlightVideos from 'starlight-videos';
 
 export default defineConfig({
+  site: process.env.URL,
   integrations: [
     starlight({
       title: 'Practical Security for Solo Website Owners',

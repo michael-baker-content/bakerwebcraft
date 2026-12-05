@@ -18,11 +18,10 @@ npm install
 npm run dev
 ```
 
-## Production build and preview
+## Production build
 
 ```sh
 npm run build
-npm run preview
 ```
 
 The production build validates internal Markdown and MDX links with Starlight Links Validator.
@@ -34,3 +33,9 @@ The published pages live in `src/content/docs/`. The original course source file
 Starlight Videos is configured for YouTube course videos. Add a `video` frontmatter block to a lesson once its video URL is available.
 
 The GitHub edit links in Starlight currently target the `main` branch.
+
+## Deploy to Netlify
+
+The `netlify.toml` file configures Netlify to run `npm run build` and publish the generated `dist/` directory. Netlify can deploy this static Astro site without an adapter.
+
+In Netlify, import the GitHub repository `michael-baker-content/starlight-docs` and deploy the `main` branch. Netlify will build and publish new commits automatically. Netlify's `URL` build environment variable supplies the deployed site URL to Astro.
