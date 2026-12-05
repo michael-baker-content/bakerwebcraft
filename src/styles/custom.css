@@ -1,0 +1,75 @@
+:root {
+  --sl-color-accent-low: #f3ecff;
+  --sl-color-accent: #7652bb;
+  --sl-color-accent-high: #38245d;
+  --sl-color-white: #fffdf8;
+  --sl-color-gray-1: #f7f4ed;
+  --sl-color-gray-2: #e9e4d9;
+  --sl-color-gray-3: #d1c9ba;
+  --sl-color-gray-4: #8a8174;
+  --sl-color-gray-5: #5c554b;
+  --sl-color-gray-6: #342f29;
+  --sl-color-black: #211e1a;
+  --sl-font: 'Trebuchet MS', 'Segoe UI', sans-serif;
+}
+
+:root[data-theme='light'] {
+  --sl-color-bg: #fbf9f4;
+  --sl-color-bg-nav: #fbf9f4;
+  --sl-color-bg-sidebar: #f5f1e9;
+  --sl-color-text: #29251f;
+  --sl-color-text-accent: #6844a9;
+  --sl-color-hairline: #e4ded3;
+  --sl-color-hairline-light: #ece7df;
+}
+
+:root[data-theme='dark'] {
+  --sl-color-accent-low: #30233f;
+  --sl-color-accent: #c3a3f1;
+  --sl-color-accent-high: #efe4ff;
+  --sl-color-bg: #1d1a20;
+  --sl-color-bg-nav: #1d1a20;
+  --sl-color-bg-sidebar: #211d25;
+}
+
+.hero {
+  padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+.hero h1 {
+  max-width: 15ch;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+
+.hero .tagline {
+  max-width: 38rem;
+  line-height: 1.65;
+}
+
+.card .title {
+  color: var(--sl-color-text-accent);
+}
+
+.card-grid {
+  gap: 1rem;
+}
+
+.sl-markdown-content blockquote {
+  border-inline-start-color: var(--sl-color-accent);
+  background: color-mix(in srgb, var(--sl-color-accent-low) 50%, transparent);
+  border-radius: 0 0.6rem 0.6rem 0;
+  padding: 0.85rem 1rem;
+}
+
+.sl-markdown-content table {
+  display: table;
+  width: 100%;
+}
+
+@media (max-width: 40rem) {
+  .sl-markdown-content table {
+    display: block;
+    overflow-x: auto;
+  }
+}

@@ -1,0 +1,52 @@
+---
+title: Practical Security for Solo Website Owners
+description: A hands-on course about safer changes, clearer tests, and dependable releases for independent developers.
+template: splash
+hero:
+  tagline: Ship small websites with more confidence.
+  actions:
+    - text: Start with the course overview
+      link: /course-overview/
+      icon: right-arrow
+    - text: Begin lesson one
+      link: /01-model-behavior/
+      variant: minimal
+      icon: open-book
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+A five-part field guide for developers who build and maintain their own websites. Follow a real project through product rules, environment setup, testing, interface review, and release handoff.
+
+## The course, at a glance
+
+<CardGrid stagger>
+  <Card title="01 / Model behavior" icon="pencil">
+    Define what an action changes and what must stay as it is before touching the system.
+    [Read this lesson](/01-model-behavior/)
+  </Card>
+  <Card title="02 / Separate environments" icon="setting">
+    Map Preview and Production resources, identities, and permissions before configuring them.
+    [Read this lesson](/02-environments-and-access/)
+  </Card>
+  <Card title="03 / Test the claim" icon="document">
+    Learn what each check can establish, and where its evidence stops.
+    [Read this lesson](/03-evidence-and-tests/)
+  </Card>
+  <Card title="04 / Review the interface" icon="open-book">
+    Improve clarity and contrast while preserving the user's choices and the feature's meaning.
+    [Read this lesson](/04-interface-and-visual-review/)
+  </Card>
+  <Card title="05 / Release and handoff" icon="rocket">
+    Track what is local, committed, deployed, and verified, then leave a useful record.
+    [Read this lesson](/05-release-and-handoff/)
+  </Card>
+</CardGrid>
+
+## Learn from a real release
+
+The examples follow Sketchlet, a small drawing site built with JavaScript and Canvas. You will see how moderation rules, database roles, isolated Preview resources, automated checks, visual review, and deployment records fit together in practice.
+
+Each lesson includes a concrete example, the limits of the evidence, and an exercise to apply to your own site. Read straight through or use the overview to choose a starting point.
+
+> The course separates related releases and keeps uncertainties visible. Examples never require real credentials. Use clearly fake values in demonstrations and screenshots.
