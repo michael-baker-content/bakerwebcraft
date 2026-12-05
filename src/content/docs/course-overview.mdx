@@ -1,0 +1,65 @@
+---
+title: Practical Security for Solo Website Owners
+description: A five-part course on behavior, environments, evidence, interface choices, and releases for developers building with an AI assistant.
+sidebar:
+  label: Course overview
+  order: 1
+---
+
+import StepTrack from '../../components/course-illustrations/StepTrack.astro';
+
+This course follows a small website update through the decisions that mattered: define what moderation actions mean, isolate the services they touch, test the permissions the app actually uses, make the interface clear, and record what the release evidence says.
+
+The examples come from Sketchlet, a daily drawing site built with vanilla JavaScript and Canvas, Vercel, Neon Postgres, private object storage, and separate sign-in for site moderation. The lessons are written for developers who can edit code and use Git but do not work in infrastructure every day.
+
+## What you will learn
+
+- Describe a product rule precisely before changing the database or deployment.
+- Separate the database account used by the running app from the more powerful account used for migrations.
+- Keep test and Production databases, storage, authentication, and deployment settings distinct.
+- Match each claim to the evidence that can support it.
+- Use automated tests and visual review for the different questions they answer.
+- Work with an AI assistant without exposing secrets or losing track of what is local, committed, pushed, deployed, and checked.
+
+## The five lessons
+
+1. [The Seat Is Free. Why Is the Workshop Still Full?](/01-model-behavior/)
+2. [A Preview Isn’t Safe Just Because It’s a Preview](/02-environments-and-access/)
+3. [A Green Check Doesn’t Prove the Release Works](/03-evidence-and-tests/)
+4. [Tell People What Actually Happened](/04-interface-and-visual-review/)
+5. [Ready to Deploy. Ready to Trust?](/05-release-and-handoff/)
+
+**Capstone:** [Could You Ship Ari’s Fix?](/course-capstone/)
+
+<StepTrack
+  id="course-path"
+  caption="Each lesson carries the release forward, from a precise rule to a handoff grounded in named evidence."
+  kind="path"
+  steps={[
+    { label: 'Define behavior', detail: 'Write the rule' },
+    { label: 'Isolate environments', detail: 'Separate services' },
+    { label: 'Match evidence', detail: 'Scope each claim' },
+    { label: 'Review the interface', detail: 'Preserve meaning' },
+    { label: 'Verify and hand off', detail: 'Record what is known' },
+  ]}
+/>
+
+Each lesson includes a Sketchlet example and a short exercise you can apply to your own site. This course site is built with Astro and Starlight, and the lessons use local MDX components for assessments, figures, and media. The lesson prose is reusable, but copying a page alone will not bring those components into another project.
+
+If you are building a different Starlight site, start with the [Advanced Starlight Starter preview](https://michael-baker-content.github.io/starlight-docs/) or [browse the starter source](https://github.com/michael-baker-content/starlight-docs/tree/main/starter-template). It provides neutral sample docs and optional features that can be adopted or removed independently. It is an experimental community project, not an official Starlight template.
+
+To practice transferring the ideas, the lessons follow Ari, the solo maintainer of a fictional community workshop registration site called Workshop Desk. For this example, Ari uses Vercel for deployments and Neon/Postgres for registration data; the site's interface, storage, email, and sign-in stack are left open. Each module starts with a problem Ari is facing, answers a practical question about it, then connects the lesson to Sketchlet's actual implementation and another short example.
+
+## If you are building a similar course
+
+Use Workshop Desk as a prompt for adapting the lesson structure to your own project, not as a source of facts about your system. A useful pattern is: **product decision → relevant stack component → evidence gathered → limit of that evidence**. Replace Sketchlet's tools and providers with your own, and label illustrative snippets so readers can distinguish them from your actual source code.
+
+## How to follow the case study
+
+Read the Sketchlet screenshots as evidence from one view at one moment. Their captions point out what is visible and what still needs a behavior check, a test, or a look at the underlying data.
+
+The examples come from related but separate updates. Timed moderation and database-role work formed the security release. The five-minute rounds and palette order shipped later as `bc42644`. Brush Slider 2.0 shipped later still as `e69f8cf`, and the live free-draw interface was visually reviewed after deployment. The course uses those UI changes to explain testing and visual judgment; it does not present them as part of the original security deployment.
+
+One gap is kept visible throughout: the original security handoff did not document the later live checks or owner-password rotation. Michael later recalled completing them. That recollection is not treated as proof of current provider state, and the missing note is not treated as proof that the work was skipped.
+
+The examples never require sharing a real credential. Use unmistakably fake values in demonstrations and screenshots.

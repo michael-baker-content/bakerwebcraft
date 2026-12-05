@@ -1,0 +1,129 @@
+---
+import { YouTube } from '@astro-community/astro-embed-youtube';
+
+interface Props {
+  id: string;
+  title: string;
+  playLabel: string;
+  sourceUrl: string;
+  captionStatus: 'reviewed' | 'unverified' | 'unavailable';
+  captionLanguage?: string;
+  placeholder?: boolean;
+}
+
+const {
+  id,
+  title,
+  playLabel,
+  sourceUrl,
+  captionStatus,
+  captionLanguage,
+  placeholder = false,
+} = Astro.props;
+// Prefer a language if the viewer turns captions on; do not override their CC choice.
+const playerParams = captionLanguage
+  ? new URLSearchParams({ cc_lang_pref: captionLanguage }).toString()
+  : undefined;
+const hasTranscript = Astro.slots.has('transcript');
+
+const captionStatusText = {
+  reviewed: captionLanguage
+    ? `Captions reviewed in ${captionLanguage}.`
+    : 'Captions reviewed for this video.',
+  unverified: 'Caption availability and accuracy have not been verified.',
+  unavailable: 'No caption track is available for this video.',
+}[captionStatus];
+---
+
+<div class="accessible-video__information">
+  {placeholder ? (
+    <p class="accessible-video__notice">
+      <strong>Third-party placeholder.</strong> {captionStatusText} This video is supplementary; the course instructions are in the lesson text. No transcript is supplied for this placeholder.
+    </p>
+  ) : (
+    <p class="accessible-video__caption-status"><strong>Captions:</strong> {captionStatusText}</p>
+  )}
+</div>
+
+<div class="accessible-video">
+  <YouTube
+    class="accessible-video__player"
+    {id}
+    {title}
+    playlabel={playLabel}
+    posterQuality="high"
+    {...(playerParams ? { params: playerParams } : {})}
+  />
+</div>
+
+<div class="accessible-video__information">
+  {hasTranscript && (
+    <details class="accessible-video__transcript">
+      <summary>Read the transcript</summary>
+      <div class="accessible-video__transcript-content"><slot name="transcript" /></div>
+    </details>
+  )}
+
+  <a class="accessible-video__source" href={sourceUrl}>Open the video on YouTube</a>
+</div>
+
+<style>
+  .accessible-video {
+    max-width: 45rem;
+    margin-block: 0.75rem 1rem;
+    overflow: hidden;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: 0.9rem;
+    background: var(--sl-color-bg);
+  }
+
+  .accessible-video :global(lite-youtube) {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .accessible-video :global(.lyt-playbtn:focus-visible) {
+    outline: 3px solid #fff;
+    outline-offset: -0.4rem;
+  }
+
+  .accessible-video__information {
+    display: grid;
+    justify-items: start;
+    gap: 0.55rem;
+    max-width: 45rem;
+    margin-block: 0.6rem 0.75rem;
+    font-size: var(--sl-text-sm);
+  }
+
+  .accessible-video__information p {
+    margin: 0;
+    color: var(--sl-color-gray-2);
+    line-height: 1.6;
+  }
+
+  .accessible-video__notice {
+    border-inline-start: 3px solid var(--sl-color-orange);
+    padding-inline-start: 0.8rem;
+  }
+
+  .accessible-video__transcript summary,
+  .accessible-video__source {
+    color: var(--sl-color-text-accent);
+    text-underline-offset: 0.15em;
+  }
+
+  .accessible-video__transcript summary {
+    cursor: pointer;
+  }
+
+  .accessible-video__transcript-content {
+    margin-block-start: 0.6rem;
+  }
+
+  .accessible-video__source:focus-visible,
+  .accessible-video__transcript summary:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 3px;
+  }
+</style>

@@ -1,0 +1,138 @@
+---
+title: A Preview Isn’t Safe Just Because It’s a Preview
+description: Ari finds live registrations and real email in Preview. Map separate services, identities, and least-privilege access.
+sidebar:
+  label: Make Preview safe
+  order: 3
+---
+
+import EnvironmentMap from '../../components/course-illustrations/EnvironmentMap.astro';
+import { Steps } from '@astrojs/starlight/components';
+import ScenarioCheck from '../../components/ScenarioCheck.astro';
+import ScreenshotFigure from '../../components/ScreenshotFigure.astro';
+
+Ari opens Workshop Desk's Preview to reproduce the cancellation problem, then notices it uses live registration data and sends real confirmation emails. Ari pauses before trying again. A safe Preview needs separate connections for the database, storage, sign-in, and other services—not just a different deployment URL.
+
+## Two database roles, two jobs
+
+The migration owner can change the database structure. The runtime login is the identity the deployed app uses for routine reads and writes. The runtime login should have only the permissions the app needs. In PostgreSQL, these boundaries are managed through [roles](https://www.postgresql.org/docs/current/user-manag.html) and [object privileges](https://www.postgresql.org/docs/current/ddl-priv.html).
+
+Testing as the owner can hide a permission problem. A query may succeed because the owner can do almost anything, even though the app's restricted login cannot perform the operation. In Sketchlet, the runtime role was exercised against an isolated test database branch, and a dedicated SQL smoke check verified both required permissions and selected denials.
+
+:::caution[Keep tests isolated]
+Never point a fixture or permission-probing script at Production. Use a disposable database and storage that are separate from live resources. A Neon branch separates database changes, but it can still contain copied Production records. If those records include personal data, start from an appropriately anonymized branch; Neon describes this option in its [development branching guide](https://neon.com/branching/branching-workflows-for-development).
+:::
+
+## Make an environment map
+
+Write the mapping before entering values into a hosting dashboard. Record names and scopes, never actual secret values.
+
+<p className="content-table-hint">On narrow screens, scroll horizontally to compare Preview and Production. Keyboard users can focus this region and use the arrow keys.</p>
+<div className="content-table-scroll content-table-scroll--wide" role="region" aria-label="Preview and Production resource map" tabIndex={0}>
+
+| Resource | Preview | Production |
+| --- | --- | --- |
+| Database | Disposable branch with test runtime login | Live database with separate Production runtime login |
+| Storage | Separate private test bucket or equivalent | Production private bucket |
+| Moderator sign-in | Preview OAuth app and exact Preview callback | Production OAuth app and exact Production callback |
+| App configuration | Named Preview branch settings | Production-only settings |
+| Migration access | Test owner connection | Production owner connection, used deliberately |
+
+</div>
+
+This map makes a dangerous mismatch easier to see, such as a test database paired with Production storage or Preview OAuth credentials saved as Production settings.
+
+:::note[Sketchlet stack connection]
+Sketchlet's Vercel Preview settings need to point to its isolated Neon test branch and restricted runtime role. Ari asks whether a Vercel Preview deployment is isolated automatically. No: its settings determine which resources it connects to. Point Workshop Desk's Preview database variable to its Neon test branch, then separately map email and any storage or sign-in services; a branch does not isolate those other services.
+
+```text
+Vercel Preview     -> Neon test branch + restricted test role
+Vercel Production  -> Neon live database + Production runtime role
+```
+
+Neon's [branching workflow guide](https://neon.com/branching/branching-workflows-for-development) explains how database branches can isolate development work.
+:::
+
+<EnvironmentMap
+  id="environment-boundary"
+  caption="Preview and Production use separate services and runtime identities; migration-owner access is a distinct, deliberate connection."
+  environments={[
+    {
+      name: 'Preview',
+      kind: 'preview',
+      resources: [
+        { label: 'Database', value: 'Disposable test branch' },
+        { label: 'App login', value: 'Restricted test runtime' },
+        { label: 'Storage', value: 'Private test storage' },
+        { label: 'Moderator sign-in', value: 'Preview OAuth app' },
+      ],
+    },
+    {
+      name: 'Production',
+      kind: 'production',
+      resources: [
+        { label: 'Database', value: 'Live database' },
+        { label: 'App login', value: 'Separate Production runtime' },
+        { label: 'Storage', value: 'Private Production storage' },
+        { label: 'Moderator sign-in', value: 'Production OAuth app' },
+      ],
+    },
+  ]}
+  migrationNote="Separate from the runtime login; used deliberately in each environment."
+/>
+
+## Set up Preview in dependency order
+
+In this project, Vercel needed to know about the Git branch before it would accept settings scoped to that named branch. Use this order:
+
+<Steps>
+
+1. Push the isolated branch.
+2. Add branch-specific settings.
+3. Verify each saved scope without revealing its value.
+4. Redeploy Preview.
+
+</Steps>
+
+Vercel documents how [Preview environment variables can be scoped to a Git branch](https://vercel.com/docs/environment-variables#preview-environment-variables).
+
+Selecting both general Preview and the named branch briefly created duplicate variable entries. The lesson is to save one value, inspect its scope, and only then repeat the process for the rest. A dashboard label is not enough; check the saved value's environment and branch scope without revealing the value itself.
+
+:::tip[Another example]
+A small online shop should keep payment-provider test credentials in Preview and live credentials in Production.
+:::
+
+## Keep secret handling boring
+
+The assistant assumed a PowerShell input option masked a secret. It did not in the user's shell. That instruction design contributed to a Production owner connection being pasted into chat. The safer process is to establish the shell first, test secret entry with dummy data, and request only a specific sanitized result.
+
+Use descriptive labels for each credential's purpose: test database owner, Production runtime, or Production OAuth client secret. Check whether a value is present without printing it. Clearing a local variable removes one copy from the current process; it does not invalidate the provider credential.
+
+## Trace user data across identities
+
+Deployment environments are one boundary; user identity is another. Sketchlet's Profile guidance distinguishes drawings kept as a guest from drawings associated with a signed-in account. A transfer code makes the handoff explicit: the user reviews the items and confirms before claiming them. The timed guest-drawing limitation is stated separately, so learners can see that not every kind of data follows the same path.
+
+<ScreenshotFigure
+  src="/images/sketchlet/profile-transfer-guidance.png"
+  alt="Sketchlet Profile transfer guidance explaining how to move guest drawings, review a code, and confirm which drawings to keep."
+  caption="The cropped Profile panel shows the user-facing transfer boundary. No transfer code is created or shown in this screenshot."
+/>
+
+## Try it on your own site
+
+<ScenarioCheck
+  id="lesson-2-check"
+  question="Which model keeps deployment isolation and guest-data transfer boundaries clear?"
+  answer="separate"
+  correctFeedback="Correct. Preview resources need separate configuration, while guest and account data follow their own explicit transfer rules. Neither boundary automatically creates the other."
+  options={[
+    { value: 'separate', label: 'Map Preview services separately, and treat guest-to-account transfer as a separate, user-confirmed data flow.', feedback: 'The deployment boundary and the user-identity boundary need their own checks.' },
+    { value: 'url', label: 'A different Preview URL isolates services and automatically moves a guest’s drawings after sign-in.', feedback: 'A URL does not isolate connected services, and the screenshot describes explicit transfer steps.' },
+    { value: 'branch', label: 'A Neon branch controls both database access and whether browser drafts follow an account.', feedback: 'A database branch does not manage browser-local drafts or account transfer rules.' },
+  ]}
+/>
+
+Make a Preview/Production map for your app. For each resource, write the environment, identity, variable scope, and how you will verify it. Do not put credential values in the map.
+
+**Takeaway:** Environment isolation and least privilege turn a vague “safe Preview” into a set of concrete connections you can check.
+

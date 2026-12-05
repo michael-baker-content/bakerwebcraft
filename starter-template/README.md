@@ -2,13 +2,14 @@
 
 A generic, static-first Starlight project with small, optional examples of accessible MDX interactions, media, and browser checks. It keeps Starlight's familiar docs experience as the default: write Markdown first, then add extensions when they help.
 
-This folder is an independent prototype inside the live course repository. It has its own `package.json` and can be extracted into a standalone repository after review. It contains no course-specific Sketchlet examples, secrets, or application backend. The repository's GitHub Pages workflow is kept outside this folder; `SITE` and `BASE_PATH` let the starter work locally or under a repository subpath.
+This folder is an experimental, generic starter prototype inside the live course repository. It has its own `package.json` and can be extracted into a standalone repository after review. It contains no course-specific Sketchlet examples, secrets, or application backend. It is a community project, not an official Starlight distribution. The repository's GitHub Pages workflow is kept outside this folder; `SITE` and `BASE_PATH` let the starter work locally or under a repository subpath.
 
 ## Start here
 
-Use Node.js 22.23.4 or newer.
+Use Node.js 22.23.4 or newer. If you cloned the full repository, run these commands from its root:
 
 ```sh
+cd starter-template
 npm install
 npm run dev
 ```
@@ -47,3 +48,7 @@ For reproducible CI installs, keep `starter-template/package-lock.json` in versi
 ## Adapt or remove extensions
 
 The [extension guide](src/content/docs/extensions/index.mdx) maps each feature to its files and describes its removal path. Keep only the dependencies and examples your docs need. This prototype intentionally does not configure a host, custom domain, analytics, or server runtime.
+
+## License
+
+The starter's software code is covered by the repository's [MIT License](../LICENSE). Its original written documentation is covered by [CC BY 4.0](../CONTENT_LICENSE.md). If you extract this folder into another repository, include those license files and preserve the distinction between code, prose, and excluded media.

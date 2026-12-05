@@ -1,0 +1,111 @@
+---
+title: Ready to Deploy. Ready to Trust?
+description: Ari's deployment says Ready, but the cancellation flow is untested. Record deployed behavior, evidence, limits, and next steps.
+sidebar:
+  label: Ready to deploy. Ready to trust?
+  order: 6
+---
+
+import StepTrack from '../../components/course-illustrations/StepTrack.astro';
+import { Steps } from '@astrojs/starlight/components';
+import ScenarioCheck from '../../components/ScenarioCheck.astro';
+
+Ari pushes a fix for Workshop Desk's seat count. The host reports the deployment is Ready, but Ari hasn't tried a registration or cancellation on the deployed site. The release may be deployed; Ari still needs evidence that the user flow works and a handoff that records what remains unknown.
+
+## Track the states separately
+
+For every important change, keep a short release record:
+
+<p className="content-table-hint">On narrow screens, scroll horizontally to compare release states. Keyboard users can focus this region and use the arrow keys.</p>
+<div className="content-table-scroll content-table-scroll--wide" role="region" aria-label="Release states and the evidence for each one" tabIndex={0}>
+
+| State | What it means | Example evidence |
+| --- | --- | --- |
+| Local | Present in the working tree | File list or saved editor change |
+| Committed | Saved in Git history | Commit hash and changed-file summary |
+| Pushed | Present on the remote branch | Branch and remote-tracking status |
+| Deployed | Hosting platform built or activated it | Deployment row, branch, and commit |
+| Verified | A named behavior was checked in a named environment | Test output or live observation |
+
+</div>
+
+These states answer different questions. Include the branch, commit, environment, identity, check performed, result, and limit whenever you record a verification.
+
+:::note[Sketchlet stack connection]
+Sketchlet's release evidence joins the Git commit, the Vercel deployment, the matching Neon and storage environment, and the live free-draw check. Ari asks whether Vercel's `Ready` status is enough to close the Workshop Desk release. It confirms deployment status, but does not establish that the cancellation flow, database update, or email path works. Record the deployment and each check separately.
+:::
+
+<StepTrack
+  id="release-stages"
+  caption="Release stages are distinct. A push does not prove deployment, and a deployment status does not prove a user flow was verified."
+  kind="release"
+  steps={[
+    { label: 'Local', detail: 'Saved working files' },
+    { label: 'Committed', detail: 'Commit hash' },
+    { label: 'Pushed', detail: 'Remote branch' },
+    { label: 'Deployed', detail: 'Deployment record' },
+    { label: 'Verified', detail: 'Named check and limit' },
+  ]}
+/>
+
+## Give screenshots enough context to travel
+
+The timed-gallery capture in [lesson 3](/03-evidence-and-tests/) shows one public view. If Ari attaches a similar screenshot to a release handoff, the note should identify the page and environment, the deployment or commit reviewed, the viewport when layout matters, the action taken, and the result. It should also state what the image cannot show, such as database persistence, permissions, or untested states.
+
+A screenshot without that context can become detached from the release it was meant to document. Pair visual evidence with the focused browser, database, and deployment checks that support the rest of the claim.
+
+## Use a release card around the familiar workflow
+
+<Steps>
+
+1. Define the required behavior and a stopping point. Put optional checks in a follow-up list.
+2. Map databases, storage, identity providers, and deployment-variable scopes for Preview and Production.
+3. Test on isolated resources with the restricted runtime identity where relevant.
+4. Push the Preview branch before entering settings that depend on the host recognizing that branch. Check one saved scope before adding the rest.
+5. Apply Production schema and configuration deliberately, then use the usual edit, commit, and push release path.
+6. Confirm the deployment and run the short live checks that match the changed behavior.
+7. Record credential rotation separately from local variable cleanup.
+8. Leave a concise handoff with what passed, what did not, what was only recalled, and the first next action.
+
+</Steps>
+
+## Treat credential exposure as its own work item
+
+In the Sketchlet session, an assistant instruction assumed that a PowerShell secret-entry option masked input when it did not. A Production owner connection was pasted into chat. The assistant should have established the shell behavior first and requested only a sanitized success line, not a transcript after secret entry.
+
+The original handoff did not document the later live checks or owner-password rotation. Michael later recalled completing them. The course should preserve that distinction: the missing note does not prove they were skipped, while recollection alone does not establish the provider's current credential state. Never reproduce the credential in a tutorial, screenshot, or example.
+
+:::caution[If a credential is exposed]
+Stop sharing the value, identify which provider credential was exposed without copying it, coordinate any needed invalidation with its consumers, and record what was actually done. Clearing a shell variable is not the same as rotating the credential. The [OWASP Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html) covers credential rotation and revocation approaches; the provider's own instructions determine the exact steps for a specific credential.
+:::
+
+## Close with a useful handoff
+
+<ScenarioCheck
+  id="lesson-5-check"
+  question="Ari's Preview is Ready, and the handoff includes a screenshot of the cancellation message. What makes the verification claim actionable?"
+  answer="record"
+  correctFeedback="Correct. Link the capture to the deployment and record the tested flow, environment, identity, result, and limits; a screenshot of the message does not show the stored seat or refund state."
+  options={[
+    { value: 'record', label: 'Record the matching deployment or commit, the Preview identity, the cancellation flow checked, the result, and the screenshot’s limits.', feedback: 'This connects the visible message to a specific release and records what still needs separate evidence.' },
+    { value: 'ready', label: 'Treat Ready plus the screenshot as proof that the seat and refund are correct.', feedback: 'Deployment status and visible copy do not establish the stored seat or payment state.' },
+    { value: 'tests', label: 'Attach the screenshot without date, environment, or test details because it is self-explanatory.', feedback: 'Without context, the image cannot be tied to the release or claim.' },
+  ]}
+/>
+
+For a release with several environments, end with a short note:
+
+- **Deployed:** commit, branch, and deployment status.
+- **Checked:** exact flow, environment, and identity.
+- **Result:** what happened, in plain language.
+- **Limit:** what the check did not establish.
+- **Credential follow-up:** reported, independently confirmed, or unknown.
+- **Next:** one concrete action, if any remains.
+
+The Sketchlet history contains separate releases: the five-minute rounds and palette update at `bc42644`, then Brush Slider 2.0 at `e69f8cf`. Vercel reported the slider deployment Ready, and Michael visually checked live free draw after deployment. That is evidence for the deployment and the reviewed view, not evidence that every interface or release path was tested.
+
+:::tip[Another example]
+A digital-download shop should separately verify its sandbox purchase flow and the published download handoff.
+:::
+
+**Course takeaway:** Keep add, commit, and push. Add only the checks needed to connect the code to its database, storage, identity, and users, then write down exactly what those checks established.

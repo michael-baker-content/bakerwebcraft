@@ -1,0 +1,37 @@
+---
+import CourseFigure from './CourseFigure.astro';
+
+interface Props {
+  id: string;
+  caption: string;
+  rows: { check: string; supports: string; limit: string }[];
+}
+
+const { id, caption, rows } = Astro.props;
+---
+
+<CourseFigure id={id} caption={caption} tone="orange">
+  <p class="course-matrix__scroll-hint course-matrix__scroll-hint--evidence">
+    Scroll horizontally to compare all three columns.
+  </p>
+  <div class="course-matrix-scroll" tabindex="0" role="region" aria-label="Evidence checks and their limits">
+    <table class="course-matrix evidence-matrix">
+      <thead>
+        <tr>
+          <th scope="col">Check</th>
+          <th scope="col">Can support</th>
+          <th scope="col">Does not prove by itself</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr>
+            <th scope="row">{row.check}</th>
+            <td>{row.supports}</td>
+            <td>{row.limit}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</CourseFigure>

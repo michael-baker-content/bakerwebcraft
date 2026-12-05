@@ -1,13 +1,12 @@
 ---
-title: Improve the Interface Without Changing Its Meaning
-description: Use clear wording, surrounding contrast, shared controls, and visual review to improve a security-sensitive interface.
+title: Tell People What Actually Happened
+description: Ari's attendee sees “You’re all set” while a refund is pending. Write accurate status messages and review controls for clarity and access.
 sidebar:
+  label: Tell people what happened
   order: 5
 ---
 
-# Improve the Interface Without Changing Its Meaning
-
-Security and interface design meet wherever a person has to choose an action or understand its result. A correct server response can still leave a moderator uncertain if the message describes the wrong state.
+A Workshop Desk attendee cancels on a phone and sees “You're all set,” even though the refund is still pending. Ari wants to make the result easier to understand without promising that money has already been returned. Sketchlet's brush control offers a related interface challenge: improve visibility and feedback while preserving the user's chosen ink and size.
 
 ## Make action feedback match the rule
 
@@ -21,7 +20,45 @@ The original brush-size preview could blend into the slider area when the select
 
 The control also uses a recessed lavender rail, a cream beveled thumb, and a fixed-width pixel readout above the rail. SVG outlines help preserve circle, square, and rough brush shapes while leaving the selected ink unchanged. Eraser mode shows a hollow dashed footprint rather than a pretend red ink sample. The preview is static SVG/DOM, not another canvas.
 
+:::note[Sketchlet stack connection]
+Sketchlet draws strokes on Canvas, but the brush-size selector is a normal HTML range input and its preview is DOM/SVG. A simplified vanilla JavaScript pattern is:
+
+```js
+sizeInput.addEventListener('input', () => {
+  brushSize = sizeInput.valueAsNumber;
+});
+```
+
+This is illustrative, not copied from Sketchlet's source. See MDN's [`<input type="range">` reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range).
+:::
+
 The same control behavior is used in desktop, mobile, and full-screen layouts. The range input retains keyboard interaction, and the layout uses a fixed-width readout so the rail does not shrink as the displayed number changes.
+
+Ari's question for Workshop Desk is whether the confirmation can say the cancellation is complete when the refund is still pending. It should name the state that actually changed and state what remains pending, with the same information available to keyboard and screen-reader users. For example: “Your reservation is cancelled. Your refund is pending.”
+
+For an accessibility review, WCAG 2.2 explains the [Keyboard criterion](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) and [Non-text Contrast criterion](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). These are useful criteria to check against the rendered control; passing a few browser checks by itself does not establish conformance.
+
+**Figure placeholder: Brush preview anatomy.** The split surface keeps the selected ink visible without changing the choice; the control works across layouts.
+
+```text
+SAMPLE SIZE: 24 px
+
+    +------------------+
+    | CREAM | CHARCOAL |   selected ink: plum
+    +------------------+   choice stays unchanged
+
+        O====[ keyboard-operable size rail ]====O
+
+       [ DESKTOP ]   [ PHONE ]   [ FULL SCREEN ]
+```
+
+**Third-party video placeholder:** [Open on YouTube](https://www.youtube.com/watch?v=VFEhfIhuShE). Its captions and transcript have not been verified. The lesson text is authoritative; this video is supplementary and is not a course transcript.
+
+### Make instructional video accessible
+
+Before publishing required video instruction, review captions against the audio. Captions should include speech, identify speakers when needed, and capture meaningful sounds; automatic captions alone can contain errors. Provide a transcript near the player that describes essential visual actions as well as speech, and keep the required instructions in page text. Label third-party media and check that reuse is permitted.
+
+See the [W3C captions guidance](https://www.w3.org/WAI/media/av/captions/) and [transcript guidance](https://www.w3.org/WAI/media/av/transcripts/). YouTube can prefer a caption language in an embedded player, but this cannot create or verify captions ([player parameters](https://developers.google.com/youtube/player_parameters)).
 
 ## Automated checks did not judge the spacing
 
@@ -31,7 +68,19 @@ After the adjustment, four focused desktop/phone layout checks passed, and the b
 
 Each result answers a different question. The browser checks cover selected behavior and layouts. The build checks what files are published. Visual review judges the spacing and appearance. A live review confirms the specific view the reviewer opened; it is not a full audit of every page or input path.
 
+:::tip[Another example]
+In a membership directory, hiding a profile should not tell the member that their account was deleted.
+:::
+
 ## Try it on your own control
+
+<details>
+<summary>Self-check: accurate status wording</summary>
+
+**Question:** The reservation is cancelled, but the refund is pending. What message is accurate?
+
+**Suggested answer:** “Your reservation is cancelled. Your refund is pending.” It confirms the completed action without claiming the payment is complete.
+</details>
 
 Pick a control whose appearance changes with user data, such as a selected color, status, or size. Ask:
 
@@ -42,4 +91,3 @@ Pick a control whose appearance changes with user data, such as a selected color
 
 **Takeaway:** Good interface checks preserve meaning as well as appearance. Do not change user data just to make a preview easier to see.
 
-[Next: Release with evidence and a useful handoff](/05-release-and-handoff/)

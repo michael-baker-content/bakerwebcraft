@@ -1,0 +1,104 @@
+---
+title: The Seat Is Free. Why Is the Workshop Still Full?
+description: Ari's cancellation says complete, but the seat is still unavailable. Model seat and refund states before changing the system.
+sidebar:
+  label: The seat is still full
+  order: 2
+---
+
+import StateMatrix from '../../components/course-illustrations/StateMatrix.astro';
+import ScenarioCheck from '../../components/ScenarioCheck.astro';
+import ScreenshotFigure from '../../components/ScreenshotFigure.astro';
+
+At Workshop Desk, Ari is trying to free a cancelled seat before the next session fills. The page says the reservation is cancelled, but the seat remains unavailable and the payment refund is still pending. Ari isn't sure which records the cancellation should change. That uncertainty is the cue to define the state changes before adjusting the database or wording.
+
+Sketchlet's moderation flow shows the same modeling problem in a different product setting.
+
+## The Sketchlet rule
+
+Timed drawings can be visible or hidden. Reports can be open or resolved. These are separate pieces of state.
+
+<p className="content-table-hint">On narrow screens, scroll horizontally to compare the columns. Keyboard users can focus this region and use the arrow keys.</p>
+<div className="content-table-scroll" role="region" aria-label="Moderation actions and the state fields they change" tabIndex={0}>
+
+| Action | Drawing visibility | Report status |
+| --- | --- | --- |
+| Hide a drawing | Changes to hidden | Stays as it was |
+| Restore a drawing | Changes to visible | Stays as it was |
+| Resolve a report | Stays as it was | Changes to resolved |
+
+</div>
+
+Reporting does not automatically hide a drawing. Restoring a drawing does not reopen a resolved report. Resolving a report does not restore or hide its drawing.
+
+This table is a small state model. It is a plain-language description of what the application should do for each action. It gives the developer, assistant, and tester a shared reference before they discuss implementation.
+
+<StateMatrix
+  id="moderation-state-matrix"
+  caption="Each moderation action changes only the field named by that action; the other field stays as it was."
+  rows={[
+    { action: 'Hide drawing', visibility: 'Hidden', report: 'Unchanged' },
+    { action: 'Restore drawing', visibility: 'Visible', report: 'Unchanged' },
+    { action: 'Resolve report', visibility: 'Unchanged', report: 'Resolved' },
+  ]}
+/>
+
+## Read a screen as one state snapshot
+
+The timed game offers another way to practice state modeling. The screen below shows round 1 of 3, the prompt “a dragon,” a five-minute round, and a Start drawing action. It does not show whether the timer starts before or after that action, where an unfinished drawing is stored, or what the next round will do.
+
+<ScreenshotFigure
+  src="/images/sketchlet/timed-round-one.png"
+  alt="Sketchlet timed game showing round 1 of 3, the prompt a dragon, a five-minute limit, and a Start drawing button."
+  caption="The visible prompt and action are a snapshot of one state. Timer behavior, saving, and later transitions need separate evidence."
+/>
+
+Before changing code, turn the unknowns into product rules: when does the timer start, what happens when the player pauses, and what must be retained if they leave before the round ends? Each rule can then become a focused test.
+
+## The code worked; the message did not
+
+The moderation implementation already treated visibility and report status independently. A later review found that the confirmation text incorrectly implied that a report remained open after a visibility change. That was wrong when an administrator was reviewing a report that had already been resolved.
+
+The fix changed the message to say that report status was unchanged. A mocked browser regression covered the three review images and the separate hide, restore, and resolve actions, including later moderation of a resolved report. Four focused browser checks were reported passing.
+
+That was a product improvement, not a repair to broken state transitions. The interface now describes the result more accurately, and the regression helps keep the rule clear as the review flow changes.
+
+:::note[Sketchlet stack connection]
+The moderation rule crosses Sketchlet's vanilla JavaScript interface, its API, and PostgreSQL on Neon. Ari's question is whether cancelling a seat should also issue a refund. Ari can define the rule this way: an accepted cancellation releases the seat; refund status stays separate and changes to complete only after the payment provider confirms it. The browser regression checks the request and message for mocked states; database and runtime-role checks answer separate questions about persisted state and permissions.
+:::
+
+## Turn a rule into a test plan
+
+For each action, list:
+
+1. The starting state.
+2. The field or behavior that should change.
+3. The state that must remain unchanged.
+4. What a visitor and an administrator should see afterward.
+
+For example, after hiding a drawing, check that it disappears from public views while the report stays open or resolved exactly as before. After resolving a report, check that the drawing remains visible or hidden exactly as before.
+
+The interface test used mocked API responses, a technique supported by [Playwright's network-mocking tools](https://playwright.dev/docs/mock). It can establish that the browser sends the intended action and explains its result for the states represented in the mock. It does not prove that the live database permissions or Production endpoints behave correctly. Those need separate checks in an isolated environment.
+
+:::tip[Another example]
+In a repair-ticket app, closing a ticket should not automatically mark the device as repaired.
+:::
+
+## Try it on your own feature
+
+<ScenarioCheck
+  id="lesson-1-check"
+  question="From the timed-game screenshot alone, what can you safely conclude?"
+  answer="visible"
+  correctFeedback="Correct. The screenshot shows the first round, prompt, five-minute duration, and Start drawing action. It does not establish timer start, draft storage, or later transitions."
+  options={[
+    { value: 'visible', label: 'Round 1 and its prompt are displayed; timer start and draft storage remain unknown.', feedback: 'A screenshot supports claims about the rendered view, not hidden behavior or persistence.' },
+    { value: 'timer', label: 'The five-minute timer is already counting down and the draft is saved to the server.', feedback: 'Neither the timer state nor the storage location is visible in this screen.' },
+    { value: 'published', label: 'The drawing has been submitted and round 2 is ready.', feedback: 'The screen still offers Start drawing; it shows no submission or next-round result.' },
+  ]}
+/>
+
+Choose one action in your site that affects more than one thing. Write a two-column list: what changes, and what must not change. Then check whether the confirmation message names the real outcome rather than guessing at related state.
+
+**Takeaway:** A precise product rule makes implementation, tests, and interface wording easier to align.
+

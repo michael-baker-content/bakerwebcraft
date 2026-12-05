@@ -1,6 +1,6 @@
 # Advanced Starlight Starter: 1.0 direction
 
-**Status:** prototype scaffold in progress under `starter-template/`. This file records the direction and readiness criteria.
+**Status:** working prototype deployed from `starter-template/` to GitHub Pages. It remains nested in the course repository and is not yet a standalone 1.0 release. This file records the direction and readiness criteria.
 
 ## Positioning
 

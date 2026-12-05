@@ -1,0 +1,24 @@
+---
+import CourseFigure from './CourseFigure.astro';
+
+interface Props {
+  id: string;
+  caption: string;
+  kind: 'path' | 'release';
+  steps: { label: string; detail: string }[];
+}
+
+const { id, caption, kind, steps } = Astro.props;
+---
+
+<CourseFigure id={id} caption={caption} tone={kind === 'path' ? 'purple' : 'accent'}>
+  <ol class:list={['step-track', `step-track--${kind}`]}>
+    {steps.map((step, index) => (
+      <li class="step-track__item">
+        <span class="step-track__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <span class="step-track__label">{step.label}</span>
+        <span class="step-track__detail">{step.detail}</span>
+      </li>
+    ))}
+  </ol>
+</CourseFigure>

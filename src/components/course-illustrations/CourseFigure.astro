@@ -1,0 +1,14 @@
+---
+interface Props {
+  id: string;
+  caption: string;
+  tone?: 'accent' | 'blue' | 'green' | 'purple' | 'orange';
+}
+
+const { id, caption, tone = 'accent' } = Astro.props;
+---
+
+<figure class:list={['course-figure', `course-figure--${tone}`]} aria-labelledby={`${id}-caption`}>
+  <div class="course-figure__visual"><slot /></div>
+  <figcaption id={`${id}-caption`} class="course-figure__caption">{caption}</figcaption>
+</figure>

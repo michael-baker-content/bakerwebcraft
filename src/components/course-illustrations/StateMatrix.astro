@@ -1,0 +1,37 @@
+---
+import CourseFigure from './CourseFigure.astro';
+
+interface Props {
+  id: string;
+  caption: string;
+  rows: { action: string; visibility: string; report: string }[];
+}
+
+const { id, caption, rows } = Astro.props;
+---
+
+<CourseFigure id={id} caption={caption} tone="blue">
+  <p class="course-matrix__scroll-hint course-matrix__scroll-hint--state">
+    Scroll horizontally to see the full state table.
+  </p>
+  <div class="course-matrix-scroll" tabindex="0" role="region" aria-label="Moderation actions and the state fields they change">
+    <table class="course-matrix state-matrix">
+      <thead>
+        <tr>
+          <th scope="col">Action</th>
+          <th scope="col">Drawing visibility</th>
+          <th scope="col">Report status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr>
+            <th scope="row">{row.action}</th>
+            <td>{row.visibility}</td>
+            <td>{row.report}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</CourseFigure>

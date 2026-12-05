@@ -1,0 +1,116 @@
+---
+title: Tell People What Actually Happened
+description: Ari's attendee sees “You’re all set” while a refund is pending. Write accurate status messages and review controls for clarity and access.
+sidebar:
+  label: Tell people what happened
+  order: 5
+---
+
+import BrushControlFigure from '../../components/course-illustrations/BrushControlFigure.astro';
+import AccessibleVideo from '../../components/AccessibleVideo.astro';
+import ScenarioCheck from '../../components/ScenarioCheck.astro';
+import ScreenshotFigure from '../../components/ScreenshotFigure.astro';
+
+A Workshop Desk attendee cancels on a phone and sees “You're all set,” even though the refund is still pending. Ari wants to make the result easier to understand without promising that money has already been returned. Sketchlet's brush control offers a related interface challenge: improve visibility and feedback while preserving the user's chosen ink and size.
+
+## Make action feedback match the rule
+
+Sketchlet's moderation logic already kept drawing visibility and report status independent. The UI correction in [lesson 1](/01-model-behavior/) brought its success message in line with that behavior, including when an administrator reviewed an already-resolved report.
+
+That is a small change with a clear purpose: say what this action changed, and do not claim that it changed another state.
+
+## Keep the chosen ink visible
+
+The original brush-size preview could blend into the slider area when the selected ink color was close to the background. Changing the selected ink would have changed the user's choice. Instead, Brush Slider 2.0 gave the preview a split cream-and-charcoal tile so light and dark colors had a contrasting area to sit on.
+
+The control also uses a recessed lavender rail, a cream beveled thumb, and a fixed-width pixel readout above the rail. SVG outlines help preserve circle, square, and rough brush shapes while leaving the selected ink unchanged. Eraser mode shows a hollow dashed footprint rather than a pretend red ink sample. The preview is static SVG/DOM, not another canvas.
+
+:::note[Sketchlet stack connection]
+Sketchlet draws strokes on Canvas, but the brush-size selector is a normal HTML range input and its preview is DOM/SVG. A simplified vanilla JavaScript pattern is:
+
+```js
+sizeInput.addEventListener('input', () => {
+  brushSize = sizeInput.valueAsNumber;
+});
+```
+
+This is illustrative, not copied from Sketchlet's source. See MDN's [`<input type="range">` reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range).
+:::
+
+The same control behavior is used in desktop, mobile, and full-screen layouts. The range input retains keyboard interaction, and the layout uses a fixed-width readout so the rail does not shrink as the displayed number changes.
+
+<ScreenshotFigure
+  src="/images/sketchlet/free-draw-workspace.png"
+  alt="The Sketchlet free-draw workspace with an empty canvas, undo and redo controls, draw and brush selectors, a brush-size slider, and foreground and background color controls."
+  caption="The live workspace shows the canvas and its surrounding controls together. Expand the screenshot to inspect their visual hierarchy; interaction and narrow-screen behavior need separate checks."
+/>
+
+Ari's question for Workshop Desk is whether the confirmation can say the cancellation is complete when the refund is still pending. It should name the state that actually changed and state what remains pending, with the same information available to keyboard and screen-reader users. For example: “Your reservation is cancelled. Your refund is pending.”
+
+For an accessibility review, WCAG 2.2 explains the [Keyboard criterion](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) and [Non-text Contrast criterion](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). These are useful criteria to check against the rendered control; passing a few browser checks by itself does not establish conformance.
+
+<BrushControlFigure
+  id="brush-preview-anatomy"
+  caption="Contrast comes from the preview surface, not from changing the selected ink. The same control behavior carries across desktop, phone, and full-screen layouts."
+  size={24}
+  selectedInk="Plum"
+  layouts={['Desktop', 'Phone', 'Full screen']}
+/>
+
+<h2>Optional video embed example</h2>
+
+<AccessibleVideo
+  id="VFEhfIhuShE"
+  title="Third-party placeholder video"
+  playLabel="Play the third-party placeholder video"
+  sourceUrl="https://www.youtube.com/watch?v=VFEhfIhuShE"
+  captionStatus="unverified"
+  placeholder={true}
+/>
+
+### Make instructional video accessible
+
+For any video that teaches required material, check its accessibility before publishing:
+
+- Review captions against the audio. They should include speech, identify speakers when needed, and capture meaningful sounds. Automatic captions alone can contain errors.
+- Provide a transcript near the player. Describe important visual actions as well as the spoken content so learners can follow demonstrations without audio or video.
+- Keep essential directions and decisions in the page text. A player is an additional way to learn, not the only place where a task is explained.
+- Label third-party media, link to its source, and check that its reuse is permitted.
+
+The [W3C captions guidance](https://www.w3.org/WAI/media/av/captions/) explains what captions need to convey; its [transcript guidance](https://www.w3.org/WAI/media/av/transcripts/) describes basic and descriptive transcripts. YouTube supports a preferred caption language for its embedded player, but that setting cannot create or verify a caption track ([player parameters](https://developers.google.com/youtube/player_parameters)).
+
+## Automated checks did not judge the spacing
+
+Browser checks covered contrast, size feedback, brush shapes, eraser-size memory, keyboard behavior, and synchronization across layouts. After visual review found the thumb too close to the lower boundary, it was reduced from 24px to 20px and recentered. The slider's interaction area stayed unchanged.
+
+After the adjustment, four focused desktop/phone layout checks passed, and the build produced 73 public files without environment files or server code. Michael also reviewed the interface in local free draw, then visually checked it again on live Production free draw and approved its appearance after deployment.
+
+Each result answers a different question. The browser checks cover selected behavior and layouts. The build checks what files are published. Visual review judges the spacing and appearance. A live review confirms the specific view the reviewer opened; it is not a full audit of every page or input path.
+
+:::tip[Another example]
+In a membership directory, hiding a profile should not tell the member that their account was deleted.
+:::
+
+## Try it on your own control
+
+<ScenarioCheck
+  id="lesson-4-check"
+  question="What should you check next before claiming the free-draw controls are accessible and responsive?"
+  answer="operate"
+  correctFeedback="Correct. The screenshot documents one desktop appearance. Keyboard operation, announced values, touch use, and narrow layouts need their own checks."
+  options={[
+    { value: 'operate', label: 'Use the controls by keyboard and touch, check the announced brush-size value, and inspect a narrow layout.', feedback: 'Visual review starts the inquiry; operation and responsive behavior require separate checks.' },
+    { value: 'contrast', label: 'Change the selected ink until the slider preview is easier to see.', feedback: 'That changes the user’s chosen value instead of improving or checking the control surface.' },
+    { value: 'assume', label: 'Treat the screenshot as proof that every control works with a screen reader and on phones.', feedback: 'A desktop screenshot cannot show keyboard behavior, spoken labels, or a phone layout.' },
+  ]}
+/>
+
+Pick a control whose appearance changes with user data, such as a selected color, status, or size. Ask:
+
+- Can the preview disappear against any valid selection?
+- Can contrast come from the surrounding surface without changing the user's selected value?
+- Does the control keep the same behavior across layouts?
+- Which questions need automated checks, and which need someone to look at the rendered result?
+
+**Takeaway:** Good interface checks preserve meaning as well as appearance. Do not change user data just to make a preview easier to see.
+

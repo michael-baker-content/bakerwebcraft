@@ -1,0 +1,42 @@
+---
+import CourseFigure from './CourseFigure.astro';
+
+interface Props {
+  id: string;
+  caption: string;
+  size: number;
+  selectedInk: string;
+  layouts: string[];
+}
+
+const { id, caption, size, selectedInk, layouts } = Astro.props;
+---
+
+<CourseFigure id={id} caption={caption} tone="purple">
+  <div class="brush-figure">
+    <div class="brush-figure__header">
+      <span class="brush-figure__eyebrow">Brush size</span>
+      <strong class="brush-figure__readout">{size}<span>px</span></strong>
+    </div>
+    <div class="brush-figure__control">
+      <div class="brush-figure__tile" aria-hidden="true">
+        <span class="brush-figure__ink-mark"></span>
+      </div>
+      <div class="brush-figure__rail-group">
+        <div class="brush-figure__rail" aria-hidden="true">
+          <span class="brush-figure__rail-fill"></span>
+          <span class="brush-figure__thumb"></span>
+        </div>
+        <span class="brush-figure__hint">The real size control remains keyboard-operable</span>
+      </div>
+    </div>
+    <div class="brush-figure__selected">
+      <span>Selected ink</span>
+      <strong><span class="brush-figure__swatch" aria-hidden="true"></span>{selectedInk}</strong>
+      <span class="brush-figure__unchanged">Choice stays unchanged</span>
+    </div>
+    <ul class="brush-figure__layouts" aria-label="The control is used in these layouts">
+      {layouts.map((layout) => <li>{layout}</li>)}
+    </ul>
+  </div>
+</CourseFigure>

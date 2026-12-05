@@ -6,8 +6,6 @@ sidebar:
   order: 1
 ---
 
-# Practical Security for Solo Website Owners
-
 This course follows a small website update through the decisions that mattered: define what moderation actions mean, isolate the services they touch, test the permissions the app actually uses, make the interface clear, and record what the release evidence says.
 
 The examples come from Sketchlet, a daily drawing site built with vanilla JavaScript and Canvas, Vercel, Neon Postgres, private object storage, and separate sign-in for site moderation. The lessons are written for developers who can edit code and use Git but do not work in infrastructure every day.
@@ -23,13 +21,30 @@ The examples come from Sketchlet, a daily drawing site built with vanilla JavaSc
 
 ## The five lessons
 
-1. [Model behavior before changing the system](/01-model-behavior/)
-2. [Separate environments, identities, and permissions](/02-environments-and-access/)
-3. [Test the claim you want to make](/03-evidence-and-tests/)
-4. [Improve the interface without changing its meaning](/04-interface-and-visual-review/)
-5. [Release with evidence and a useful handoff](/05-release-and-handoff/)
+1. [The Seat Is Free. Why Is the Workshop Still Full?](/01-model-behavior/)
+2. [A Preview Isn’t Safe Just Because It’s a Preview](/02-environments-and-access/)
+3. [A Green Check Doesn’t Prove the Release Works](/03-evidence-and-tests/)
+4. [Tell People What Actually Happened](/04-interface-and-visual-review/)
+5. [Ready to Deploy. Ready to Trust?](/05-release-and-handoff/)
 
-Each lesson includes a Sketchlet example and a short exercise you can apply to your own site. The pages are organized for a Starlight docs site; they can be copied under `src/content/docs/` in a Starlight project. Each page has a title and description in frontmatter, and the lesson files are numbered for a stable order.
+**Capstone:** [Could You Ship Ari’s Fix?](/course-capstone/)
+
+**Figure placeholder: Course path.** The sequence moves from a precise rule through environment setup, evidence, and interface review to a verified handoff.
+
+```text
+[01 Define behavior] -> [02 Isolate environments] -> [03 Match evidence]
+                                                        |
+                                                        v
+ [05 Verify + hand off] <- [04 Review the interface]
+```
+
+Each lesson includes a Sketchlet example and a short exercise you can apply to your own site. The published course is built with Astro and Starlight, and its lessons use local MDX components for assessments, figures, and media. The prose is reusable, but copying a page alone will not bring those components into another project. For a different Starlight site, point readers to the [experimental Advanced Starlight Starter preview](https://michael-baker-content.github.io/starlight-docs/) and [starter source](https://github.com/michael-baker-content/starlight-docs/tree/main/starter-template) rather than suggesting the course pages are a drop-in template.
+
+To practice transferring the ideas, the lessons follow Ari, the solo maintainer of a fictional community workshop registration site called Workshop Desk. For this example, Ari uses Vercel for deployments and Neon/Postgres for registration data; the site's interface, storage, email, and sign-in stack are left open. Each module starts with a problem Ari is facing, answers a practical question about it, then connects the lesson to Sketchlet's actual implementation and another short example.
+
+## If you are building a similar course
+
+Use Workshop Desk as a prompt for adapting the lesson structure to your own project, not as a source of facts about your system. A useful pattern is: **product decision → relevant stack component → evidence gathered → limit of that evidence**. Replace Sketchlet's tools and providers with your own, and label illustrative snippets so readers can distinguish them from your actual source code.
 
 ## How to follow the case study
 

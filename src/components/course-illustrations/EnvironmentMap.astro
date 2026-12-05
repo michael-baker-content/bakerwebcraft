@@ -1,0 +1,40 @@
+---
+import CourseFigure from './CourseFigure.astro';
+
+interface Environment {
+  name: string;
+  kind: 'preview' | 'production';
+  resources: { label: string; value: string }[];
+}
+
+interface Props {
+  id: string;
+  caption: string;
+  environments: Environment[];
+  migrationNote: string;
+}
+
+const { id, caption, environments, migrationNote } = Astro.props;
+---
+
+<CourseFigure id={id} caption={caption} tone="green">
+  <div class="environment-map">
+    {environments.map((environment) => (
+      <section class:list={['environment-map__panel', `environment-map__panel--${environment.kind}`]}>
+        <h3 class="environment-map__title">{environment.name}</h3>
+        <dl class="environment-map__resources">
+          {environment.resources.map((resource) => (
+            <div class="environment-map__resource">
+              <dt>{resource.label}</dt>
+              <dd>{resource.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
+  </div>
+  <p class="environment-map__migration">
+    <span class="environment-map__key" aria-hidden="true">Separate role</span>
+    <span><strong>Migration owner:</strong> {migrationNote}</span>
+  </p>
+</CourseFigure>

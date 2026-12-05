@@ -4,10 +4,11 @@ import starlightLinksValidator from 'starlight-links-validator';
 import starlightVideos from 'starlight-videos';
 
 export default defineConfig({
-  site: process.env.URL,
+  site: process.env.URL || 'https://astro-starlight-social-drawing-course.netlify.app',
   integrations: [
     starlight({
       title: 'Practical Security for Solo Website Owners',
+      disable404Route: true,
       favicon: '/favicon.svg',
       description:
         'A practical five-part course on safer releases, useful tests, and security-minded interface design.',
@@ -21,6 +22,10 @@ export default defineConfig({
           href: 'https://github.com/michael-baker-content/starlight-docs',
         },
       ],
+      components: {
+        Footer: './src/components/SiteFooter.astro',
+        Search: './src/components/AccessibleSearch.astro',
+      },
       customCss: ['./src/styles/custom.css'],
       plugins: [starlightVideos(), starlightLinksValidator()],
       sidebar: [
@@ -35,6 +40,7 @@ export default defineConfig({
             '05-release-and-handoff',
           ],
         },
+        { label: 'Apply it', items: ['course-capstone'] },
       ],
     }),
   ],
