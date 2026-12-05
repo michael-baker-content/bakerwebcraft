@@ -3,20 +3,22 @@ interface Props {
   src: string;
   alt: string;
   caption: string;
+  frame?: 'panorama' | 'portrait' | 'gallery' | 'workspace';
+  position?: string;
 }
 
-const { src, alt, caption } = Astro.props;
+const { src, alt, caption, frame = 'workspace', position = 'center' } = Astro.props;
 ---
 
 <figure class="course-screenshot">
   <details class="screenshot-disclosure">
     <summary>
-      <span class="screenshot-preview">
+    <span class:list={['screenshot-preview', `screenshot-preview--${frame}`]} style={`--preview-position: ${position}`}>
         <img src={src} alt={alt} loading="lazy" />
       </span>
       <span class="screenshot-action">
-        <span class="action-closed">Open image larger</span>
-        <span class="action-open">Close enlarged image</span>
+        <span class="action-closed">Expand to full image</span>
+        <span class="action-open">Close full image</span>
       </span>
     </summary>
   </details>
@@ -48,18 +50,33 @@ const { src, alt, caption } = Astro.props;
     display: grid;
     place-items: center;
     width: 100%;
-    max-height: 16rem;
+    height: clamp(11rem, 28vw, 16rem);
     overflow: hidden;
     border-radius: 0.4rem;
     background: var(--sl-color-gray-6);
   }
 
+  .screenshot-preview--panorama {
+    height: clamp(9rem, 20vw, 13rem);
+  }
+
+  .screenshot-preview--portrait {
+    width: min(100%, 34rem);
+    height: clamp(18rem, 34vw, 22rem);
+  }
+
+  .screenshot-preview--gallery {
+    width: min(100%, 36rem);
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
   .screenshot-preview img {
     display: block;
     width: 100%;
-    max-height: 16rem;
-    object-fit: contain;
-    object-position: center;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--preview-position, center);
   }
 
   .screenshot-action {
@@ -83,9 +100,18 @@ const { src, alt, caption } = Astro.props;
     cursor: zoom-out;
   }
 
-  .screenshot-disclosure[open] .screenshot-preview,
+  .screenshot-disclosure[open] .screenshot-preview {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+  }
+
   .screenshot-disclosure[open] .screenshot-preview img {
+    width: 100%;
+    height: auto;
     max-height: none;
+    object-fit: contain;
+    object-position: center;
   }
 
   .course-screenshot figcaption {
