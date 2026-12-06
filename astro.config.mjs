@@ -7,11 +7,11 @@ export default defineConfig({
   site: process.env.URL || 'https://astro-starlight-social-drawing-course.netlify.app',
   integrations: [
     starlight({
-      title: 'Practical Security for Solo Website Owners',
+      title: 'Webcraft',
       disable404Route: true,
       favicon: '/favicon.svg',
       description:
-        'A practical five-part course on safer releases, useful tests, and security-minded interface design.',
+        "Practical web-building classes, from foundational skills to safer websites and dependable releases.",
       editLink: {
         baseUrl: 'https://github.com/michael-baker-content/starlight-docs/edit/main/',
       },
@@ -29,9 +29,10 @@ export default defineConfig({
       customCss: ['./src/styles/custom.css'],
       plugins: [starlightVideos(), starlightLinksValidator()],
       sidebar: [
-        { label: 'Start here', items: ['course-overview'] },
+        { label: 'Preparing for Webcraft', items: ['preparing-for-webcraft'] },
+        { label: 'Start here', items: ['course-overview', 'prerequisites'] },
         {
-          label: 'The course',
+          label: 'Workshop lessons',
           items: [
             '01-model-behavior',
             '02-environments-and-access',
@@ -40,7 +41,7 @@ export default defineConfig({
             '05-release-and-handoff',
           ],
         },
-        { label: 'Apply it', items: ['course-capstone'] },
+        { label: 'Capstone practice', items: ['course-capstone'] },
       ],
     }),
   ],
