@@ -1,12 +1,24 @@
 ---
-title: Practical Security for Solo Website Owners
+title: Getting started
 description: A five-part course on behavior, environments, evidence, interface choices, and releases for developers building with an AI assistant.
 sidebar:
-  label: Course overview
+  label: Getting started
   order: 1
 ---
 
 import StepTrack from '../../components/course-illustrations/StepTrack.astro';
+
+Before diving in, check the [requirements](/prerequisites/) for the assumed background, the tools you can skip, and ways to follow along without your own project.
+
+<figure class="getting-started-hero">
+  <img
+    src="/images/getting-started-workstation.png"
+    alt="Clay shows Mary the tuxedo cat, a small dark dog, and Lloyd the kite how to set up their potion-making workstation."
+    loading="eager"
+    fetchpriority="high"
+  />
+  <figcaption>Clay gets the recipe, bottles, and tools ready before the workshop begins.</figcaption>
+</figure>
 
 This course follows a small website update through the decisions that mattered: define what moderation actions mean, isolate the services they touch, test the permissions the app actually uses, make the interface clear, and record what the release evidence says.
 
@@ -29,7 +41,7 @@ The examples come from Sketchlet, a daily drawing site built with vanilla JavaSc
 4. [Tell People What Actually Happened](/04-interface-and-visual-review/)
 5. [Ready to Deploy. Ready to Trust?](/05-release-and-handoff/)
 
-**Capstone:** [Could You Ship Ari’s Fix?](/course-capstone/)
+**Capstone:** [Can Afi Reopen the Workshop Seat?](/course-capstone/)
 
 <StepTrack
   id="course-path"
@@ -48,7 +60,7 @@ Each lesson includes a Sketchlet example and a short exercise you can apply to y
 
 If you are building a different Starlight site, start with the [Advanced Starlight Starter preview](https://michael-baker-content.github.io/starlight-docs/) or [browse the starter source](https://github.com/michael-baker-content/starlight-docs/tree/main/starter-template). It provides neutral sample docs and optional features that can be adopted or removed independently. It is an experimental community project, not an official Starlight template.
 
-To practice transferring the ideas, the lessons follow Ari, the solo maintainer of a fictional community workshop registration site called Workshop Desk. For this example, Ari uses Vercel for deployments and Neon/Postgres for registration data; the site's interface, storage, email, and sign-in stack are left open. Each module starts with a problem Ari is facing, answers a practical question about it, then connects the lesson to Sketchlet's actual implementation and another short example.
+To practice transferring the ideas, the lessons follow Afi (she/they), a halfling and solo maintainer of Workshop Desk, a chibi-styled registration site for novice magic users. Her young son Clay is also a student in the class, alongside other novice magic users. Afi's classes teach recipes and techniques for glow, gentle healing, and luck or confidence potions; the capstone follows a beginner Glowcap Lantern Brew class. For this example, Afi uses Vercel for deployments and Neon/Postgres for registration data; the site's interface, storage, email, and sign-in stack are left open. Each module starts with a problem Afi is facing, answers a practical question about it, then connects the lesson to Sketchlet's actual implementation and another short example.
 
 ## If you are building a similar course
 

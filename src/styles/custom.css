@@ -1,34 +1,47 @@
-/* A quiet, editorial field-guide palette. Starlight's Auto theme follows
-   prefers-color-scheme and applies one of these two complete palettes. */
+@import '@fontsource/reggae-one/latin.css';
+@import '@fontsource/m-plus-rounded-1c/latin-700.css';
+@import '@fontsource/atkinson-hyperlegible/latin-400.css';
+@import '@fontsource/atkinson-hyperlegible/latin-700.css';
+
+/* Potion-shop palette: ink, warm paper, herb glass, copper, and amber.
+   Starlight's Auto theme applies the matching light or dark set. */
 :root {
   color-scheme: dark;
 
-  --sl-color-white: #f7f0e9;
-  --sl-color-gray-1: #eee5dd;
-  --sl-color-gray-2: #d6cbc3;
-  --sl-color-gray-3: #aa9d97;
-  --sl-color-gray-4: #766a68;
-  --sl-color-gray-5: #51474c;
-  --sl-color-gray-6: #332d32;
-  --sl-color-gray-7: #292329;
-  --sl-color-black: #201c20;
+  --shop-copper: #e5a078;
+  --shop-bow: #cf8aad;
+  --shop-herb: #83c5b1;
+  --shop-amber: #e4bd69;
+  --shop-ink: #211c20;
+  --shop-display-font: 'Reggae One', sans-serif;
+  --shop-heading-font: 'M PLUS Rounded 1c', sans-serif;
 
-  --sl-color-accent-low: #392c35;
-  --sl-color-accent: #dfa98b;
-  --sl-color-accent-high: #f1d5c5;
-  --sl-color-text: #e9e0d9;
-  --sl-color-text-accent: #edb895;
-  --sl-color-text-invert: #241b1b;
-  --sl-color-bg: #201c20;
-  --sl-color-bg-nav: #2a242a;
-  --sl-color-bg-sidebar: #272228;
-  --sl-color-bg-inline-code: #3b3038;
-  --sl-color-bg-accent: #dfa98b;
-  --sl-color-hairline: #40373e;
-  --sl-color-hairline-light: #51474c;
-  --sl-color-hairline-shade: #171517;
+  --sl-color-white: #f8f0df;
+  --sl-color-gray-1: #eee4d1;
+  --sl-color-gray-2: #d4c7b2;
+  --sl-color-gray-3: #ad9f8d;
+  --sl-color-gray-4: #817364;
+  --sl-color-gray-5: #5b4e49;
+  --sl-color-gray-6: #3d3437;
+  --sl-color-gray-7: #30282d;
+  --sl-color-black: var(--shop-ink);
 
-  --sl-font: 'Aptos', 'Segoe UI', sans-serif;
+  --sl-color-accent-low: #29413c;
+  --sl-color-accent: var(--shop-herb);
+  --sl-color-accent-high: #c0e6d9;
+  --sl-color-text: #ede5d6;
+  --sl-color-text-accent: #a9d8c8;
+  --sl-color-text-invert: #172a26;
+  --sl-color-bg: var(--shop-ink);
+  --sl-color-bg-nav: #2c2528;
+  --sl-color-bg-sidebar: #2a2528;
+  --sl-color-bg-inline-code: #3b3035;
+  --sl-color-bg-accent: var(--shop-herb);
+  --sl-color-hairline: #494044;
+  --sl-color-hairline-light: #5b4e49;
+  --sl-color-hairline-shade: #171416;
+
+  --sl-font: 'Atkinson Hyperlegible', 'Segoe UI', sans-serif;
   --sl-font-mono: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
   --sl-content-width: 48rem;
 }
@@ -36,74 +49,203 @@
 :root[data-theme='light'] {
   color-scheme: light;
 
-  --sl-color-white: #2b2422;
-  --sl-color-gray-1: #332a27;
-  --sl-color-gray-2: #4b403c;
-  --sl-color-gray-3: #6b5d57;
-  --sl-color-gray-4: #897a72;
-  --sl-color-gray-5: #c9bdb3;
-  --sl-color-gray-6: #e8ded4;
-  --sl-color-gray-7: #ebe5dc;
-  --sl-color-black: #f2eee8;
+  --shop-copper: #874d36;
+  --shop-bow: #874969;
+  --shop-herb: #286a5e;
+  --shop-amber: #79561a;
+  --shop-ink: #322925;
+  --shop-display-font: 'Reggae One', sans-serif;
+  --shop-heading-font: 'M PLUS Rounded 1c', sans-serif;
 
-  --sl-color-accent-low: #f0e0d5;
-  --sl-color-accent: #91543d;
-  --sl-color-accent-high: #673c30;
-  --sl-color-text: #352b28;
-  --sl-color-text-accent: #854b36;
-  --sl-color-text-invert: #fffaf5;
-  --sl-color-bg: #f2eee8;
-  --sl-color-bg-nav: #e9e3db;
-  --sl-color-bg-sidebar: #ede7df;
-  --sl-color-bg-inline-code: #e8e0d6;
-  --sl-color-bg-accent: #91543d;
-  --sl-color-hairline: #ded4ca;
-  --sl-color-hairline-light: #e6ddd3;
-  --sl-color-hairline-shade: #e3d9cf;
+  --sl-color-white: #302521;
+  --sl-color-gray-1: #40332c;
+  --sl-color-gray-2: #5b4b40;
+  --sl-color-gray-3: #756456;
+  --sl-color-gray-4: #92816e;
+  --sl-color-gray-5: #cbbda7;
+  --sl-color-gray-6: #e7dcc7;
+  --sl-color-gray-7: #efe6d5;
+  --sl-color-black: #f6f0e2;
+
+  --sl-color-accent-low: #deebe0;
+  --sl-color-accent: var(--shop-herb);
+  --sl-color-accent-high: #1c5148;
+  --sl-color-text: #392d27;
+  --sl-color-text-accent: #225e53;
+  --sl-color-text-invert: #fffaf0;
+  --sl-color-bg: #f6f0e2;
+  --sl-color-bg-nav: #eee5d2;
+  --sl-color-bg-sidebar: #efe7d8;
+  --sl-color-bg-inline-code: #e9deca;
+  --sl-color-bg-accent: var(--shop-herb);
+  --sl-color-hairline: #d9cdb8;
+  --sl-color-hairline-light: #e3d8c4;
+  --sl-color-hairline-shade: #ddd1bc;
+}
+
+/* Give the docs frame the feel of a tidy apothecary counter and labeled shelves. */
+header.header {
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--shop-copper) 34%, transparent);
+}
+
+/* Lift the search control slightly clear of the header's lower rule. */
+div.header > div:nth-child(2) {
+  padding-block-end: 0.35rem;
+}
+
+.sidebar-pane {
+  background-image:
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--shop-copper) 12%, transparent) 0.55px,
+      transparent 0.8px
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--shop-herb) 6%, var(--sl-color-bg-sidebar)),
+      var(--sl-color-bg-sidebar) 20rem
+    );
+  background-size: 18px 18px, auto;
+}
+
+.sidebar-content details > summary .group-label .large {
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover,
+.sidebar-content a[aria-current='page']:focus {
+  border-inline-start: 3px solid var(--shop-herb);
+  padding-inline-start: calc(var(--sl-sidebar-item-padding-inline) - 3px);
+  background: color-mix(in srgb, var(--shop-herb) 15%, var(--sl-color-bg-sidebar));
+  color: var(--sl-color-text-accent);
+}
+
+.site-title {
+  font-family: var(--shop-display-font);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
+.right-sidebar-panel h2 {
+  border-block-end: 1px solid var(--sl-color-hairline-light);
+  padding-block-end: 0.55rem;
+  color: var(--shop-copper);
+  font-size: var(--sl-text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .hero {
+  --hero-scrim-rgb: 255, 246, 234;
+  --hero-title: #244e47;
+  --hero-copy: #423730;
+  --hero-eyebrow: #75482e;
+
   position: relative;
   isolation: isolate;
-  padding-block: clamp(4rem, 9vw, 7.5rem);
+  display: flex;
+  align-items: center;
+  min-height: clamp(27rem, 43vw, 34rem);
+  aspect-ratio: 16 / 9;
+  margin-block: 1.5rem 2rem;
+  overflow: hidden;
+  border: 1px solid var(--sl-color-hairline-light);
+  border-radius: 0.85rem;
+  padding: clamp(2rem, 5vw, 4rem);
+  background-color: #fff6ea;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(var(--hero-scrim-rgb), 0.98) 0%,
+      rgba(var(--hero-scrim-rgb), 0.94) 32%,
+      rgba(var(--hero-scrim-rgb), 0.74) 44%,
+      rgba(var(--hero-scrim-rgb), 0.18) 59%,
+      rgba(var(--hero-scrim-rgb), 0) 73%
+    ),
+    url('/images/hero-workshop-retro.png');
+  background-position: center, center right;
+  background-size: cover;
 }
 
-.hero::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 auto auto;
-  width: min(36rem, 100%);
-  height: min(26rem, 65vw);
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse,
-    color-mix(in srgb, var(--sl-color-accent) 12%, transparent),
-    transparent 70%
-  );
-  content: '';
-  pointer-events: none;
+:root[data-theme='dark'] .hero {
+  --hero-scrim-rgb: 35, 29, 34;
+  --hero-title: #f8f0df;
+  --hero-copy: #eee4d1;
+  --hero-eyebrow: #e6b18e;
+
+  background-color: #231d22;
+}
+
+.hero .stack {
+  width: min(47%, 36rem);
+  align-items: flex-start;
+  gap: 1.4rem;
+  text-align: start;
+}
+
+.hero .copy {
+  align-items: flex-start;
+  gap: 0.75rem;
 }
 
 .hero h1,
 .sl-markdown-content h1,
 .sl-markdown-content h2,
 .sl-markdown-content h3 {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 500;
-  letter-spacing: -0.035em;
+  font-family: var(--shop-heading-font);
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 .hero h1 {
-  max-width: 13ch;
-  font-size: clamp(3rem, 7vw, 5rem);
-  line-height: 0.99;
+  max-width: 16ch;
+  color: var(--hero-title);
+  font-family: var(--shop-display-font);
+  font-size: clamp(2.65rem, 5.4vw, 4.5rem);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  line-height: 1.02;
+  text-shadow:
+    2px 2px 0 var(--shop-copper),
+    3.5px 3.5px 0 color-mix(in srgb, var(--shop-bow) 42%, transparent);
+  text-wrap: balance;
+  -webkit-text-stroke: 0.4px var(--shop-ink);
 }
 
 .hero .tagline {
-  max-width: 38rem;
-  color: var(--sl-color-gray-2);
-  font-size: clamp(1.1rem, 2vw, 1.3rem);
-  line-height: 1.65;
+  display: grid;
+  justify-items: start;
+  gap: 0.7rem;
+  max-width: 31rem;
+  color: var(--hero-copy);
+  font-size: inherit;
+  line-height: 1.5;
+}
+
+.hero .hero-eyebrow {
+  color: var(--hero-eyebrow);
+  font-family: var(--sl-font);
+  font-size: var(--sl-text-xs);
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.hero .hero-supporting {
+  color: var(--hero-copy);
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  line-height: 1.5;
+}
+
+.hero .actions {
+  justify-content: flex-start;
+  gap: 0.65rem 1rem;
 }
 
 .hero .sl-link-button {
@@ -111,19 +253,118 @@
   font-weight: 600;
 }
 
+@media (max-width: 60rem) {
+  .hero {
+    min-height: 0;
+    aspect-ratio: auto;
+    margin-block: 1rem 1.5rem;
+    padding: clamp(12rem, 45vw, 18rem) 1.2rem 1.4rem;
+    border-radius: 0.9rem;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(var(--hero-scrim-rgb), 0) 0%,
+        rgba(var(--hero-scrim-rgb), 0.08) 31%,
+        var(--sl-color-bg) 52%,
+        var(--sl-color-bg) 100%
+      ),
+      url('/images/hero-workshop-retro.png');
+    background-position: center, center top;
+    background-repeat: no-repeat;
+    background-size: 100% 100%, 100% auto;
+  }
+
+  .hero .stack {
+    width: 100%;
+    max-width: none;
+  }
+
+  .hero h1 {
+    max-width: 13ch;
+    font-size: clamp(2.5rem, 10vw, 3.65rem);
+  }
+}
+
+:root[data-theme='dark'] .hero {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(var(--hero-scrim-rgb), 0.98) 0%,
+      rgba(var(--hero-scrim-rgb), 0.94) 32%,
+      rgba(var(--hero-scrim-rgb), 0.74) 44%,
+      rgba(var(--hero-scrim-rgb), 0.18) 59%,
+      rgba(var(--hero-scrim-rgb), 0) 73%
+    ),
+    url('/images/hero-workshop-retro.png');
+}
+
+.capstone-hero,
+.getting-started-hero {
+  margin-block: 1.5rem 2rem;
+}
+
+.capstone-hero img,
+.getting-started-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.9rem;
+}
+
+.capstone-hero figcaption,
+.getting-started-hero figcaption {
+  margin-block-start: 0.5rem;
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-sm);
+}
+
+@media (max-width: 60rem) {
+  :root[data-theme='dark'] .hero {
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(var(--hero-scrim-rgb), 0) 0%,
+        rgba(var(--hero-scrim-rgb), 0.08) 31%,
+        var(--sl-color-bg) 52%,
+        var(--sl-color-bg) 100%
+      ),
+      url('/images/hero-workshop-retro.png');
+  }
+}
+
 .card-grid {
   gap: 1rem;
 }
 
 .card {
+  --sl-card-border: var(--shop-herb);
+  --sl-card-bg: color-mix(in srgb, var(--shop-herb) 12%, var(--sl-color-bg-sidebar));
+
   border: 1px solid var(--sl-color-hairline-light);
+  border-block-start: 3px solid var(--sl-card-border);
   border-radius: 1rem;
-  background: color-mix(in srgb, var(--sl-color-bg-sidebar) 88%, transparent);
+  background: color-mix(in srgb, var(--sl-card-bg) 84%, var(--sl-color-bg));
   box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, #000 8%, transparent);
   transition:
     border-color 160ms ease,
     transform 160ms ease,
     box-shadow 160ms ease;
+}
+
+.card:nth-child(4n + 2) {
+  --sl-card-border: var(--shop-copper);
+  --sl-card-bg: color-mix(in srgb, var(--shop-copper) 12%, var(--sl-color-bg-sidebar));
+}
+
+.card:nth-child(4n + 3) {
+  --sl-card-border: var(--shop-bow);
+  --sl-card-bg: color-mix(in srgb, var(--shop-bow) 12%, var(--sl-color-bg-sidebar));
+}
+
+.card:nth-child(4n + 4) {
+  --sl-card-border: var(--shop-amber);
+  --sl-card-bg: color-mix(in srgb, var(--shop-amber) 12%, var(--sl-color-bg-sidebar));
 }
 
 .card:hover {
@@ -132,11 +373,25 @@
   box-shadow: 0 0.8rem 2rem color-mix(in srgb, #000 12%, transparent);
 }
 
+/* Keep the desktop stagger offset while applying the same 2px hover lift. */
+.card-grid.stagger > .card:nth-child(2n):hover {
+  transform: translateY(calc(var(--stagger-height, 0rem) - 2px));
+}
+
 .card .title {
   color: var(--sl-color-text-accent);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--shop-heading-font);
   font-size: 1.2rem;
-  font-weight: 500;
+  font-weight: 700;
+}
+
+.starlight-aside {
+  border-radius: 0 0.8rem 0.8rem 0;
+  box-shadow: 0 0.4rem 1rem color-mix(in srgb, #000 6%, transparent);
+}
+
+.starlight-aside__title {
+  letter-spacing: 0.015em;
 }
 
 .sl-markdown-content {
@@ -699,9 +954,6 @@
     margin-inline-start: 0;
   }
 
-  .hero {
-    padding-block: 3rem 4rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
