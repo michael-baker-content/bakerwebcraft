@@ -1,15 +1,17 @@
 ---
-title: Could You Ship Ari’s Fix?
-description: "Work through Ari’s cancellation release: model states, check environments, judge evidence, improve the message, and write the handoff."
+title: Can Afi Reopen the Workshop Seat?
+description: "Afi's potion class is still full after a cancellation. Separate the seat, pending refund, Preview resources, and release evidence."
 sidebar:
-  label: Ari’s release challenge
+  label: Afi's potion workshop challenge
 ---
 
-This capstone brings Ari's Workshop Desk problem through all five course themes. It is a practice worksheet, not an auto-graded exam: write your answers in your own notes, then compare them with the review prompts. The scenario is fictional. Do not use real credentials, personal data, or live services while practicing.
+This capstone brings Afi's Workshop Desk problem through all five course themes. Afi (she/they) is a halfling who runs a chibi-styled workshop for novice magic users. Her young son Clay is a student alongside other novices, including Adam, a surly Francophone ten-year-old with a goofy dark-coated dog; Rob, a short-haired aspiring bard; and Michael, a bespectacled student with a blond mane and a dark Japanese black-eared kite named Lloyd. Students learn recipes and techniques for glow, gentle healing, and luck or confidence potions. This release centers on **Glowcap Lantern Brew**, a beginner recipe for a soft, steady glow. The potion gives the scenario a little color; the security decisions stay grounded in registration, payment, and release evidence.
+
+This is a practice worksheet, not an auto-graded exam: write your answers in your own notes, then compare them with the review prompts. The scenario is fictional. Do not use real credentials, personal data, or live services while practicing.
 
 ## The situation
 
-Workshop Desk uses Vercel for deployments and Neon/Postgres for registration data. Other services are unspecified. An attendee cancels a place in a workshop. The interface says the reservation is cancelled, but the place still appears full and the refund is pending. Ari changes the cancellation logic and prepares a Preview deployment.
+Workshop Desk uses Vercel for deployments and Neon/Postgres for registration data. The payment provider, email, storage, and sign-in vendors are unspecified. One novice cancels a place in the Glowcap Lantern Brew class. The reservation is marked cancelled, but the class still appears full and the payment provider still reports the refund as pending. A tiny lantern mascot bobs beside the page's vague "You're all set!" message. Afi changes the cancellation logic and prepares a Preview deployment. The accepted cancellation should free the seat; the refund stays pending until the provider confirms it.
 
 The available release evidence is:
 
@@ -17,7 +19,7 @@ The available release evidence is:
 - A SQL check using the restricted runtime role passes on a disposable Neon branch.
 - Vercel reports the Preview deployment as Ready.
 - No one has yet tried cancellation through the deployed Preview.
-- Email, storage, and sign-in have not been mapped for Preview.
+- Payment processing, email, storage, and sign-in have not been mapped for Preview.
 
 ## Your release review
 
@@ -25,13 +27,13 @@ Work through each task and write a short artifact. The artifacts should let anot
 
 ### 1. State rule
 
-Write what an accepted cancellation changes and what must remain separate. Include the seat and payment states, and identify when the refund may be called complete.
+Write what an accepted cancellation changes and what must remain separate. Include the Glowcap class seat and payment states, and identify when the refund may be called complete.
 
 **Artifact:** one or two sentences, or a small state table.
 
 ### 2. Environment boundary
 
-Create a Preview/Production map for the database and runtime identity. Add rows for email, storage, sign-in, and deployment settings even though the scenario does not specify their providers. Mark each as `test`, `production`, or `unknown—must verify`. Note that a database branch can still contain copied personal data.
+Create a Preview/Production map for the database and runtime identity. Add rows for payment processing (including whether Preview uses a test mode), email, storage, sign-in, and deployment settings even though the scenario does not specify their providers. Mark each as `test`, `production`, or `unknown-must verify`. Note that a database branch can still contain copied personal data.
 
 **Artifact:** a resource map with no secret values.
 
@@ -62,7 +64,7 @@ Choose one level per row. `Clear` means another person can act on your artifact 
 
 | Area | Clear | In progress | Not yet |
 | --- | --- | --- | --- |
-| State rule | Seat release and refund confirmation are separate states | One state is defined; the other is vague | Cancellation is treated as proof of a completed refund |
+| State rule | The Glowcap class seat is released; refund confirmation remains separate | One state is defined; the other is vague | Cancellation is treated as proof of a completed refund |
 | Environment map | Preview resources and identity are identified; unknown services are flagged; copied data is considered | Some resources or scopes are missing | Preview is assumed isolated because its URL or branch differs |
 | Evidence | Each result is matched to its scope and limit; the next check targets the deployed gap | Results are listed without clear limits or next check | Mock, SQL check, or Ready status is used to claim the whole flow works |
 | Interface | Message accurately states cancellation and pending refund; equivalent accessible feedback is considered | Message is understandable but misses a state or access path | Wording promises a refund or hides its status |
@@ -75,9 +77,9 @@ Choose one level per row. `Clear` means another person can act on your artifact 
 <details>
 <summary>Show a possible review</summary>
 
-The accepted cancellation releases the seat. The refund remains pending until the payment provider confirms completion. Preview should use a disposable database branch and restricted test runtime role, with data anonymized when needed. Email, storage, and sign-in remain unknown until mapped and checked; do not send tests to Production services.
+The accepted cancellation releases one place in Glowcap Lantern Brew. The refund remains pending until the payment provider confirms completion. Preview should use a disposable database branch and restricted test runtime role, with data anonymized when needed. Payment processing, email, storage, and sign-in remain unknown until mapped and checked; use payment test mode and do not trigger real transactions or send tests to Production services.
 
-The mocked browser test supports the interface behavior for its substituted response. The SQL check supports the privileges exercised by that role on that test branch. Ready supports deployment status. None of these confirms the deployed cancellation path, so the next check is a deliberate cancellation in Preview using test resources, followed by inspection of the resulting seat and payment states. The attendee message could say, “Your reservation is cancelled. Your refund is pending.” Make the status available in the page's accessible reading order and verify it with keyboard and assistive-technology review.
+The mocked browser test supports the interface behavior for its substituted response. The SQL check supports the privileges exercised by that role on that test branch. Ready supports deployment status. None of these confirms the deployed cancellation path, so the next check is a deliberate cancellation in Preview using test resources, followed by inspection of the resulting seat and payment states. The attendee message could say, "Your place in Glowcap Lantern Brew is cancelled. Your refund is pending." Make the status available in the page's accessible reading order and verify it with keyboard and assistive-technology review.
 
 A good handoff names the commit and deployment, the Preview identity and resources used, the exact flow checked and result, any limits, unknown service mappings, and the next action. Replace these suggestions with evidence you actually collected.
 </details>
