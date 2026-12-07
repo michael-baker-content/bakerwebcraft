@@ -1,0 +1,350 @@
+---
+interface Option {
+  value: string;
+  label: string;
+  correct: boolean;
+}
+
+interface Question {
+  id: string;
+  prompt: string;
+  type?: 'single' | 'multiple';
+  options: Option[];
+  correctFeedback?: string;
+  incorrectFeedback?: string;
+  explanation: string;
+}
+
+interface Props {
+  id: string;
+  title: string;
+  intro?: string;
+  questions: Question[];
+}
+
+const { id, title, intro, questions } = Astro.props;
+---
+
+<section class="starter-quiz" id={id} data-starter-quiz>
+  <header class="starter-quiz__header">
+    <h3>{title}</h3>
+    {intro && <p>{intro}</p>}
+    <p class="starter-quiz__privacy">Your answers stay on this page and are not saved.</p>
+  </header>
+
+  <ol class="starter-quiz__questions">
+    {questions.map((question, index) => {
+      const prefix = `${id}-${question.id}`;
+      const inputType = question.type === 'multiple' ? 'checkbox' : 'radio';
+      const hint = question.type === 'multiple'
+        ? 'Select all answers that apply.'
+        : 'Choose one answer.';
+
+      return (
+        <li
+          class="starter-quiz__question"
+          data-quiz-question
+          data-correct-feedback={question.correctFeedback ?? 'That is correct.'}
+          data-incorrect-feedback={question.incorrectFeedback ?? 'Not quite. Review the choices and reasoning.'}
+        >
+          <fieldset aria-describedby={`${prefix}-hint ${prefix}-feedback`}>
+            <legend>Question {index + 1}. {question.prompt}</legend>
+            <p class="starter-quiz__hint" id={`${prefix}-hint`}>{hint}</p>
+
+            <div class="starter-quiz__options">
+              {question.options.map((option) => (
+                <label class="starter-quiz__option">
+                  <input
+                    type={inputType}
+                    name={prefix}
+                    value={option.value}
+                    data-correct={option.correct ? 'true' : 'false'}
+                  />
+                  <span>{option.label}</span>
+                </label>
+              ))}
+            </div>
+
+            <p class="starter-quiz__feedback" id={`${prefix}-feedback`} data-question-feedback></p>
+          </fieldset>
+
+          <details class="starter-quiz__reasoning">
+            <summary>Show the reasoning</summary>
+            <p>{question.explanation}</p>
+          </details>
+        </li>
+      );
+    })}
+  </ol>
+
+  <p class="starter-quiz__progress" data-progress role="status" aria-live="polite" aria-atomic="true" hidden>
+    0 of {questions.length} questions answered.
+  </p>
+
+  <div class="starter-quiz__actions">
+    <button type="button" data-check hidden>Check answers</button>
+    <button type="button" data-retry hidden>Try again</button>
+  </div>
+
+  <p class="starter-quiz__results" data-results role="status" aria-live="polite" aria-atomic="true" tabindex="-1" hidden></p>
+
+  <noscript>
+    <p class="starter-quiz__noscript">JavaScript is off. You can still open “Show the reasoning” for each question.</p>
+  </noscript>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-starter-quiz]').forEach((quiz) => {
+    if (quiz.dataset.initialized === 'true') return;
+    quiz.dataset.initialized = 'true';
+
+    const questions = Array.from(quiz.querySelectorAll<HTMLElement>('[data-quiz-question]'));
+    const checkButton = quiz.querySelector<HTMLButtonElement>('[data-check]');
+    const retryButton = quiz.querySelector<HTMLButtonElement>('[data-retry]');
+    const progress = quiz.querySelector<HTMLElement>('[data-progress]');
+    const results = quiz.querySelector<HTMLElement>('[data-results]');
+
+    if (!checkButton || !retryButton || !progress || !results || questions.length === 0) return;
+
+    const updateProgress = () => {
+      const answered = questions.filter((question) =>
+        question.querySelector('input:checked')
+      ).length;
+      progress.textContent = `${answered} of ${questions.length} questions answered.`;
+    };
+
+    quiz.addEventListener('change', updateProgress);
+
+    progress.hidden = false;
+    checkButton.hidden = false;
+    updateProgress();
+
+    checkButton.addEventListener('click', () => {
+      let correctCount = 0;
+      let unansweredCount = 0;
+
+      questions.forEach((question) => {
+        const inputs = Array.from(question.querySelectorAll<HTMLInputElement>('input'));
+        const selected = inputs.filter((input) => input.checked);
+        const correctOptions = inputs.filter((input) => input.dataset.correct === 'true');
+        const feedback = question.querySelector<HTMLElement>('[data-question-feedback]');
+        const answeredCorrectly = selected.length === correctOptions.length
+          && selected.every((input) => input.dataset.correct === 'true');
+
+        if (selected.length === 0) {
+          unansweredCount += 1;
+          question.dataset.result = 'unanswered';
+          if (feedback) feedback.textContent = 'Choose an answer before checking this question.';
+        } else if (answeredCorrectly) {
+          correctCount += 1;
+          question.dataset.result = 'correct';
+          if (feedback) feedback.textContent = question.dataset.correctFeedback ?? 'That is correct.';
+        } else {
+          question.dataset.result = 'incorrect';
+          if (feedback) feedback.textContent = question.dataset.incorrectFeedback ?? 'Not quite. Review the choices and reasoning.';
+        }
+
+        inputs.forEach((input) => {
+          input.disabled = true;
+        });
+      });
+
+      const unansweredMessage = unansweredCount === 0
+        ? ''
+        : ` ${unansweredCount} ${unansweredCount === 1 ? 'question is' : 'questions are'} unanswered.`;
+      results.textContent = `You got ${correctCount} of ${questions.length} questions correct.${unansweredMessage} Open the reasoning or try again.`;
+      results.hidden = false;
+      checkButton.hidden = true;
+      retryButton.hidden = false;
+      results.focus();
+    });
+
+    retryButton.addEventListener('click', () => {
+      questions.forEach((question) => {
+        question.removeAttribute('data-result');
+        question.querySelectorAll<HTMLInputElement>('input').forEach((input) => {
+          input.checked = false;
+          input.disabled = false;
+        });
+        const feedback = question.querySelector<HTMLElement>('[data-question-feedback]');
+        if (feedback) feedback.textContent = '';
+        question.querySelectorAll<HTMLDetailsElement>('details').forEach((details) => {
+          details.open = false;
+        });
+      });
+
+      results.textContent = '';
+      results.hidden = true;
+      checkButton.hidden = false;
+      retryButton.hidden = true;
+      updateProgress();
+      quiz.querySelector<HTMLInputElement>('input')?.focus();
+    });
+  });
+</script>
+
+<style>
+  .starter-quiz {
+    margin-block: 1.5rem;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-inline-start: 3px solid var(--sl-color-accent);
+    border-radius: 0.9rem;
+    padding: clamp(0.85rem, 2.5vw, 1.2rem);
+    background: color-mix(in srgb, var(--sl-color-accent-low) 18%, var(--sl-color-bg-sidebar));
+  }
+
+  .starter-quiz__header h3 {
+    margin: 0;
+    color: var(--sl-color-text);
+    font-size: var(--sl-text-lg);
+  }
+
+  .starter-quiz__header > p {
+    margin: 0.4rem 0 0;
+  }
+
+  .starter-quiz__privacy,
+  .starter-quiz__hint,
+  .starter-quiz__progress,
+  .starter-quiz__noscript {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+
+  .starter-quiz__questions {
+    display: grid;
+    gap: 0.8rem;
+    margin: 1rem 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .starter-quiz__question {
+    min-inline-size: 0;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: 0.7rem;
+    padding: clamp(0.7rem, 2vw, 0.95rem);
+    background: var(--sl-color-bg);
+  }
+
+  .starter-quiz__question[data-result='correct'] {
+    border-inline-start: 3px solid var(--sl-color-green);
+  }
+
+  .starter-quiz__question[data-result='incorrect'],
+  .starter-quiz__question[data-result='unanswered'] {
+    border-inline-start: 3px solid var(--sl-color-orange);
+  }
+
+  .starter-quiz__question fieldset {
+    min-inline-size: 0;
+    margin: 0;
+    border: 0;
+    padding: 0;
+  }
+
+  .starter-quiz__question legend {
+    display: block;
+    width: 100%;
+    padding: 0;
+    color: var(--sl-color-text);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .starter-quiz__hint {
+    margin: 0.35rem 0 0.6rem;
+  }
+
+  .starter-quiz__options {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .starter-quiz__option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: 0.55rem;
+    padding: 0.55rem 0.65rem;
+    background: var(--sl-color-bg-sidebar);
+    cursor: pointer;
+  }
+
+  .starter-quiz__option:focus-within {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+
+  .starter-quiz__option input {
+    flex: 0 0 auto;
+    margin-block-start: 0.3rem;
+    accent-color: var(--sl-color-accent);
+  }
+
+  .starter-quiz__feedback {
+    margin: 0.6rem 0 0;
+    color: var(--sl-color-text);
+    font-weight: 600;
+  }
+
+  .starter-quiz__question[data-result='correct'] .starter-quiz__feedback {
+    color: var(--sl-color-green-high);
+  }
+
+  .starter-quiz__question[data-result='incorrect'] .starter-quiz__feedback,
+  .starter-quiz__question[data-result='unanswered'] .starter-quiz__feedback {
+    color: var(--sl-color-orange-high);
+  }
+
+  .starter-quiz__reasoning {
+    margin-block-start: 0.7rem;
+  }
+
+  .starter-quiz__reasoning summary {
+    color: var(--sl-color-text-accent);
+    cursor: pointer;
+  }
+
+  .starter-quiz__reasoning p {
+    margin-block: 0.4rem 0;
+  }
+
+  .starter-quiz__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .starter-quiz__actions button {
+    border: 0;
+    border-radius: 0.55rem;
+    padding: 0.55rem 0.8rem;
+    background: var(--sl-color-bg-accent);
+    color: var(--sl-color-text-invert);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .starter-quiz__actions button:focus-visible,
+  .starter-quiz__reasoning summary:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 3px;
+  }
+
+  .starter-quiz__progress {
+    margin: 0 0 0.65rem;
+  }
+
+  .starter-quiz__results {
+    margin: 0.75rem 0 0;
+    color: var(--sl-color-text);
+    font-weight: 700;
+  }
+
+  .starter-quiz__noscript {
+    margin-block: 0.8rem 0;
+  }
+</style>

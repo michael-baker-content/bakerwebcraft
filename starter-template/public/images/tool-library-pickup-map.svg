@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680">
+  <title>Neighborhood tool library pickup plan</title>
+  <desc>A simple floor plan showing an entrance, pickup shelf B, and a return bin connected by a marked route.</desc>
+  <defs>
+    <marker id="route-arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 10 6 1 11" fill="none" stroke="#59683b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+    </marker>
+  </defs>
+  <rect width="1200" height="680" rx="28" fill="#f6f0e2" />
+  <rect x="24" y="24" width="1152" height="632" rx="20" fill="none" stroke="#cbbda7" stroke-width="3" />
+
+  <text x="64" y="92" fill="#302521" font-family="Arial, sans-serif" font-size="29" font-weight="700" letter-spacing="2">NEIGHBORHOOD TOOL LIBRARY</text>
+  <text x="64" y="132" fill="#5b4b40" font-family="Arial, sans-serif" font-size="20">SAMPLE PICKUP PLAN</text>
+
+  <path d="M292 360 C370 360 390 310 466 310 S625 310 702 360 S826 410 908 360" fill="none" stroke="#59683b" stroke-dasharray="15 14" stroke-linecap="round" stroke-width="12" marker-end="url(#route-arrow)" />
+  <text x="398" y="250" fill="#59683b" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1">FOLLOW THE MARKED AISLE</text>
+
+  <g>
+    <rect x="72" y="242" width="220" height="250" rx="18" fill="#eee5d2" stroke="#74624b" stroke-width="4" />
+    <path d="M144 402 V311 Q144 292 163 292 H205 Q224 292 224 311 V402" fill="none" stroke="#85543a" stroke-linecap="round" stroke-width="10" />
+    <circle cx="207" cy="351" r="6" fill="#a8792c" />
+    <text x="182" y="446" fill="#302521" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">ENTRANCE</text>
+    <text x="182" y="475" fill="#5b4b40" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">Start here</text>
+  </g>
+
+  <g>
+    <rect x="466" y="214" width="258" height="292" rx="18" fill="#e6d8a9" stroke="#74624b" stroke-width="4" />
+    <path d="M508 286 H682 M508 345 H682 M508 404 H682 M522 268 V430 M668 268 V430" fill="none" stroke="#85543a" stroke-linecap="round" stroke-width="9" />
+    <rect x="538" y="300" width="39" height="30" rx="4" fill="#8d9a67" />
+    <rect x="592" y="359" width="45" height="29" rx="4" fill="#bd8c4e" />
+    <rect x="539" y="414" width="43" height="25" rx="4" fill="#b76b66" />
+    <text x="595" y="464" fill="#302521" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="middle">PICKUP SHELF B</text>
+    <text x="595" y="492" fill="#5b4b40" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">Collect the reserved tool</text>
+  </g>
+
+  <g>
+    <rect x="908" y="242" width="220" height="250" rx="18" fill="#eee5d2" stroke="#74624b" stroke-width="4" />
+    <path d="M963 322 H1073 V412 H963 Z M950 322 H1086 M974 306 H1062" fill="none" stroke="#59683b" stroke-linecap="round" stroke-linejoin="round" stroke-width="9" />
+    <path d="M1018 339 V386 M1001 369 1018 388 1035 369" fill="none" stroke="#a8792c" stroke-linecap="round" stroke-linejoin="round" stroke-width="7" />
+    <text x="1018" y="446" fill="#302521" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">RETURN BIN</text>
+    <text x="1018" y="475" fill="#5b4b40" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">Near the exit</text>
+  </g>
+</svg>

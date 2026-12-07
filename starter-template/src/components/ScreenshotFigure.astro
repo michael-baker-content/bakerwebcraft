@@ -1,23 +1,27 @@
 ---
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import type { ImageMetadata } from 'astro';
 
 interface Props {
-  src: string;
+  src: string | ImageMetadata;
   alt: string;
   caption: string;
+  frame?: 'landscape' | 'wide' | 'portrait' | 'square';
+  position?: string;
 }
 
-const { src, alt, caption } = Astro.props;
-const imageAvailable = existsSync(fileURLToPath(new URL(`../../public${src}`, import.meta.url)));
+const { src, alt, caption, frame = 'landscape', position = 'center' } = Astro.props;
+const imageSrc = typeof src === 'string' ? src : src.src;
+const imageAvailable = typeof src !== 'string' || existsSync(fileURLToPath(new URL(`../../public${src}`, import.meta.url)));
 ---
 
 {imageAvailable && (
   <figure class="screenshot-figure">
     <details class="screenshot-disclosure">
       <summary>
-        <span class="screenshot-preview">
-          <img src={src} alt={alt} loading="lazy" />
+        <span class:list={['screenshot-preview', `screenshot-preview--${frame}`]} style={`--preview-position: ${position}`}>
+          <img src={imageSrc} alt={alt} loading="lazy" />
         </span>
         <span class="screenshot-action">
           <span class="action-closed">Open image larger</span>
@@ -51,21 +55,35 @@ const imageAvailable = existsSync(fileURLToPath(new URL(`../../public${src}`, im
   }
 
   .screenshot-preview {
-    display: grid;
-    place-items: center;
+    display: block;
     width: 100%;
-    max-height: 16rem;
+    height: clamp(12rem, 28vw, 18rem);
     overflow: hidden;
     border-radius: 0.4rem;
     background: var(--sl-color-gray-6);
   }
 
+  .screenshot-preview--wide {
+    height: clamp(9rem, 20vw, 13rem);
+  }
+
+  .screenshot-preview--portrait {
+    width: min(100%, 34rem);
+    height: clamp(18rem, 38vw, 25rem);
+  }
+
+  .screenshot-preview--square {
+    width: min(100%, 26rem);
+    height: auto;
+    aspect-ratio: 1;
+  }
+
   .screenshot-preview img {
     display: block;
     width: 100%;
-    max-height: 16rem;
-    object-fit: contain;
-    object-position: center;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--preview-position, center);
   }
 
   .screenshot-action {
@@ -89,9 +107,18 @@ const imageAvailable = existsSync(fileURLToPath(new URL(`../../public${src}`, im
     cursor: zoom-out;
   }
 
-  .screenshot-disclosure[open] .screenshot-preview,
+  .screenshot-disclosure[open] .screenshot-preview {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+  }
+
   .screenshot-disclosure[open] .screenshot-preview img {
+    width: 100%;
+    height: auto;
     max-height: none;
+    object-fit: contain;
+    object-position: center;
   }
 
   .screenshot-figure figcaption {
