@@ -1,12 +1,12 @@
 ---
 title: A Preview Isn’t Safe Just Because It’s a Preview
-description: Ari finds live registrations and real email in Preview. Map separate services, identities, and least-privilege access.
+description: Afi finds live registrations and real email in Preview. Map separate services, identities, and least-privilege access.
 sidebar:
   label: Make Preview safe
   order: 3
 ---
 
-Ari opens Workshop Desk's Preview to reproduce the cancellation problem, then notices it uses live registration data and sends real confirmation emails. Ari pauses before trying again. A safe Preview needs separate connections for the database, storage, sign-in, and other services—not just a different deployment URL.
+Afi opens Workshop Desk's Preview to reproduce the cancellation problem, then notices it uses live registration data and sends real confirmation emails. Afi pauses before trying again. A safe Preview needs separate connections for the database, storage, sign-in, and other services—not just a different deployment URL.
 
 ## Two database roles, two jobs
 
@@ -38,7 +38,7 @@ Write the mapping before entering values into a hosting dashboard. Record names 
 This map makes a dangerous mismatch easier to see, such as a test database paired with Production storage or Preview OAuth credentials saved as Production settings.
 
 :::note[Sketchlet stack connection]
-Sketchlet's Vercel Preview settings need to point to its isolated Neon test branch and restricted runtime role. Ari asks whether a Vercel Preview deployment is isolated automatically. No: its settings determine which resources it connects to. Point Workshop Desk's Preview database variable to its Neon test branch, then separately map email and any storage or sign-in services; a branch does not isolate those other services.
+Sketchlet's Vercel Preview settings need to point to its isolated Neon test branch and restricted runtime role. Afi asks whether a Vercel Preview deployment is isolated automatically. No: its settings determine which resources it connects to. Point Workshop Desk's Preview database variable to its Neon test branch, then separately map email and any storage or sign-in services; a branch does not isolate those other services.
 
 ```text
 Vercel Preview     -> Neon test branch + restricted test role
@@ -88,7 +88,7 @@ Use descriptive labels for each credential's purpose: test database owner, Produ
 <details>
 <summary>Self-check: Preview environment</summary>
 
-**Question:** Ari opens a Vercel Preview. What makes it safer for testing registrations?
+**Question:** Afi opens a Vercel Preview. What makes it safer for testing registrations?
 
 **Suggested answer:** Map each service and point Preview to test resources, anonymizing copied personal data where needed. A different URL does not isolate connected services by itself.
 </details>

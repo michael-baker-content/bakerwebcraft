@@ -1,12 +1,12 @@
 ---
 title: Tell People What Actually Happened
-description: Ari's attendee sees “You’re all set” while a refund is pending. Write accurate status messages and review controls for clarity and access.
+description: Afi's attendee sees “You’re all set” while a refund is pending. Write accurate status messages and review controls for clarity and access.
 sidebar:
   label: Tell people what happened
   order: 5
 ---
 
-A Workshop Desk attendee cancels on a phone and sees “You're all set,” even though the refund is still pending. Ari wants to make the result easier to understand without promising that money has already been returned. Sketchlet's brush control offers a related interface challenge: improve visibility and feedback while preserving the user's chosen ink and size.
+A Workshop Desk attendee cancels on a phone and sees “You're all set,” even though the refund is still pending. Afi wants to make the result easier to understand without promising that money has already been returned. Sketchlet's brush control offers a related interface challenge: improve visibility and feedback while preserving the user's chosen ink and size.
 
 ## Make action feedback match the rule
 
@@ -34,7 +34,7 @@ This is illustrative, not copied from Sketchlet's source. See MDN's [`<input typ
 
 The same control behavior is used in desktop, mobile, and full-screen layouts. The range input retains keyboard interaction, and the layout uses a fixed-width readout so the rail does not shrink as the displayed number changes.
 
-Ari's question for Workshop Desk is whether the confirmation can say the cancellation is complete when the refund is still pending. It should name the state that actually changed and state what remains pending, with the same information available to keyboard and screen-reader users. For example: “Your reservation is cancelled. Your refund is pending.”
+Afi's question for Workshop Desk is whether the confirmation can say the cancellation is complete when the refund is still pending. It should name the state that actually changed and state what remains pending, with the same information available to keyboard and screen-reader users. For example: “Your reservation is cancelled. Your refund is pending.”
 
 For an accessibility review, WCAG 2.2 explains the [Keyboard criterion](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) and [Non-text Contrast criterion](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). These are useful criteria to check against the rendered control; passing a few browser checks by itself does not establish conformance.
 

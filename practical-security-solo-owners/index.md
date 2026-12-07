@@ -27,7 +27,7 @@ The examples come from Sketchlet, a daily drawing site built with vanilla JavaSc
 4. [Tell People What Actually Happened](/04-interface-and-visual-review/)
 5. [Ready to Deploy. Ready to Trust?](/05-release-and-handoff/)
 
-**Capstone:** [Could You Ship Ari’s Fix?](/course-capstone/)
+**Capstone:** [Could You Ship Afi’s Fix?](/course-capstone/)
 
 **Figure placeholder: Course path.** The sequence moves from a precise rule through environment setup, evidence, and interface review to a verified handoff.
 
@@ -40,7 +40,7 @@ The examples come from Sketchlet, a daily drawing site built with vanilla JavaSc
 
 Each lesson includes a Sketchlet example and a short exercise you can apply to your own site. The published course is built with Astro and Starlight, and its lessons use local MDX components for assessments, figures, and media. The prose is reusable, but copying a page alone will not bring those components into another project. For a different Starlight site, point readers to the [experimental Advanced Starlight Starter preview](https://michael-baker-content.github.io/starlight-docs/) and [starter source](https://github.com/michael-baker-content/starlight-docs/tree/main/starter-template) rather than suggesting the course pages are a drop-in template.
 
-To practice transferring the ideas, the lessons follow Ari, the solo maintainer of a fictional community workshop registration site called Workshop Desk. For this example, Ari uses Vercel for deployments and Neon/Postgres for registration data; the site's interface, storage, email, and sign-in stack are left open. Each module starts with a problem Ari is facing, answers a practical question about it, then connects the lesson to Sketchlet's actual implementation and another short example.
+To practice transferring the ideas, the lessons follow Afi (she/they), the solo maintainer of a fictional community workshop registration site called Workshop Desk. Her young son Clay is also a student in the class, alongside other novice magic users. For this example, Afi uses Vercel for deployments and Neon/Postgres for registration data; the site's interface, storage, email, and sign-in stack are left open. Each module starts with a problem Afi is facing, answers a practical question about it, then connects the lesson to Sketchlet's actual implementation and another short example.
 
 ## If you are building a similar course
 

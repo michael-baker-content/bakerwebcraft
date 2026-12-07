@@ -1,12 +1,12 @@
 ---
 title: Ready to Deploy. Ready to Trust?
-description: Ari's deployment says Ready, but the cancellation flow is untested. Record deployed behavior, evidence, limits, and next steps.
+description: Afi's deployment says Ready, but the cancellation flow is untested. Record deployed behavior, evidence, limits, and next steps.
 sidebar:
   label: Ready to deploy. Ready to trust?
   order: 6
 ---
 
-Ari pushes a fix for Workshop Desk's seat count. The host reports the deployment is Ready, but Ari hasn't tried a registration or cancellation on the deployed site. The release may be deployed; Ari still needs evidence that the user flow works and a handoff that records what remains unknown.
+Afi pushes a fix for Workshop Desk's seat count. The host reports the deployment is Ready, but Afi hasn't tried a registration or cancellation on the deployed site. The release may be deployed; Afi still needs evidence that the user flow works and a handoff that records what remains unknown.
 
 ## Track the states separately
 
@@ -28,7 +28,7 @@ For every important change, keep a short release record:
 These states answer different questions. Include the branch, commit, environment, identity, check performed, result, and limit whenever you record a verification.
 
 :::note[Sketchlet stack connection]
-Sketchlet's release evidence joins the Git commit, the Vercel deployment, the matching Neon and storage environment, and the live free-draw check. Ari asks whether Vercel's `Ready` status is enough to close the Workshop Desk release. It confirms deployment status, but does not establish that the cancellation flow, database update, or email path works. Record the deployment and each check separately.
+Sketchlet's release evidence joins the Git commit, the Vercel deployment, the matching Neon and storage environment, and the live free-draw check. Afi asks whether Vercel's `Ready` status is enough to close the Workshop Desk release. It confirms deployment status, but does not establish that the cancellation flow, database update, or email path works. Record the deployment and each check separately.
 :::
 
 **Figure placeholder: Release stages.** Each stage has its own evidence; a push does not prove deployment or verification.
@@ -64,7 +64,7 @@ Stop sharing the value, identify which provider credential was exposed without c
 <details>
 <summary>Self-check: deployment versus verification</summary>
 
-**Question:** Vercel says the deployment is Ready. What should Ari record before claiming the cancellation release is verified?
+**Question:** Vercel says the deployment is Ready. What should Afi record before claiming the cancellation release is verified?
 
 **Suggested answer:** Record deployment status separately, then name the cancellation flow checked on the deployed site, its environment and identity, result, and limits. Ready alone does not confirm registration, cancellation, and email.
 </details>

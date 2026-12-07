@@ -1,12 +1,12 @@
 ---
 title: The Seat Is Free. Why Is the Workshop Still Full?
-description: Ari's cancellation says complete, but the seat is still unavailable. Model seat and refund states before changing the system.
+description: Afi's cancellation says complete, but the seat is still unavailable. Model seat and refund states before changing the system.
 sidebar:
   label: The seat is still full
   order: 2
 ---
 
-At Workshop Desk, Ari is trying to free a cancelled seat before the next session fills. The page says the reservation is cancelled, but the seat remains unavailable and the payment refund is still pending. Ari isn't sure which records the cancellation should change. That uncertainty is the cue to define the state changes before adjusting the database or wording.
+At Workshop Desk, Afi is trying to free a cancelled seat before the next session fills. The page says the reservation is cancelled, but the seat remains unavailable and the payment refund is still pending. Afi isn't sure which records the cancellation should change. That uncertainty is the cue to define the state changes before adjusting the database or wording.
 
 Sketchlet's moderation flow shows the same modeling problem in a different product setting.
 
@@ -47,7 +47,7 @@ The fix changed the message to say that report status was unchanged. A mocked br
 That was a product improvement, not a repair to broken state transitions. The interface now describes the result more accurately, and the regression helps keep the rule clear as the review flow changes.
 
 :::note[Sketchlet stack connection]
-The moderation rule crosses Sketchlet's vanilla JavaScript interface, its API, and PostgreSQL on Neon. Ari's question is whether cancelling a seat should also issue a refund. Ari can define the rule this way: an accepted cancellation releases the seat; refund status stays separate and changes to complete only after the payment provider confirms it. The browser regression checks the request and message for mocked states; database and runtime-role checks answer separate questions about persisted state and permissions.
+The moderation rule crosses Sketchlet's vanilla JavaScript interface, its API, and PostgreSQL on Neon. Afi's question is whether cancelling a seat should also issue a refund. Afi can define the rule this way: an accepted cancellation releases the seat; refund status stays separate and changes to complete only after the payment provider confirms it. The browser regression checks the request and message for mocked states; database and runtime-role checks answer separate questions about persisted state and permissions.
 :::
 
 ## Turn a rule into a test plan
@@ -72,7 +72,7 @@ In a repair-ticket app, closing a ticket should not automatically mark the devic
 <details>
 <summary>Self-check: cancellation and refund state</summary>
 
-**Question:** Ari accepts a cancellation while the provider is still processing the refund. What should Workshop Desk do?
+**Question:** Afi accepts a cancellation while the provider is still processing the refund. What should Workshop Desk do?
 
 **Suggested answer:** Release the seat, and keep the refund pending until the provider confirms it. Releasing a seat does not prove the provider returned the money, and deleting the attendee record is not needed to release a seat.
 </details>

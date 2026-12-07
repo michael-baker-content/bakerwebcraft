@@ -1,12 +1,12 @@
 ---
 title: A Green Check Doesn’t Prove the Release Works
-description: A mock passes and deployment is Ready. Match each signal to what it proves, then find the gap Ari still needs to test.
+description: A mock passes and deployment is Ready. Match each signal to what it proves, then find the gap Afi still needs to test.
 sidebar:
   label: What does the green check prove?
   order: 4
 ---
 
-Ari writes a browser test for Workshop Desk's cancellation form and sees it pass because the test substitutes a successful API response. The test hasn't connected to a database, so Ari still doesn't know whether the seat count changes or whether the app's restricted login can write it. "The tests passed" is incomplete: which tests, against which identity and environment, and what do they establish?
+Afi writes a browser test for Workshop Desk's cancellation form and sees it pass because the test substitutes a successful API response. The test hasn't connected to a database, so Afi still doesn't know whether the seat count changes or whether the app's restricted login can write it. "The tests passed" is incomplete: which tests, against which identity and environment, and what do they establish?
 
 ## Use a ladder of evidence
 
@@ -34,7 +34,7 @@ Playwright's [mocking guide](https://playwright.dev/docs/mock) describes how to 
 :::
 
 :::note[Sketchlet stack connection]
-Sketchlet's browser/API checks used Playwright mocks, while its permission checks used the restricted PostgreSQL runtime role on an isolated Neon branch. Ari asks how to tell whether a SQL check is using the app's restricted role. Start by identifying the current role and checking one required privilege; PostgreSQL documents these [system-information and privilege-inquiry functions](https://www.postgresql.org/docs/current/functions-info.html):
+Sketchlet's browser/API checks used Playwright mocks, while its permission checks used the restricted PostgreSQL runtime role on an isolated Neon branch. Afi asks how to tell whether a SQL check is using the app's restricted role. Start by identifying the current role and checking one required privilege; PostgreSQL documents these [system-information and privilege-inquiry functions](https://www.postgresql.org/docs/current/functions-info.html):
 
 ```sql
 SELECT current_user;
