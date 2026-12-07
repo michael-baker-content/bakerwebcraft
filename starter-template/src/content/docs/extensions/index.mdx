@@ -3,13 +3,52 @@ title: Optional extensions
 description: A map of the starter's add-on examples and their removal paths.
 ---
 
-Starlight remains the foundation. These examples add specific capabilities and can be adopted independently.
+Starlight remains the foundation. A small handbook can use Markdown, the built-in navigation, and components for a long time. As it grows, a theme can give it a consistent visual identity, and a plugin can help with a task that Starlight does not handle on its own.
 
-| Extension | Use it when | Main files |
-| --- | --- | --- |
-| [Interactive checks](./interactive-checks/) | A reader benefits from applying a decision rule and getting immediate feedback. | `ScenarioCheck.astro`, its MDX example, and one browser test. |
-| [Accessible media](./accessible-media/) | A video is useful alongside written instructions and a verified transcript can be supplied. | `AccessibleVideo.astro` and the YouTube embed dependency. |
-| [Images and figures](./images-and-figures/) | Readers need to inspect a UI capture or other detailed image. | `ScreenshotFigure.astro` and your own image assets. |
-| [Quality checks](./quality-checks/) | Broken links, keyboard behavior, or accessibility regressions would be costly. | `astro.config.mjs`, Playwright config, and browser tests. |
+For example, a neighborhood tool library might use a theme to reflect its identity, a sidebar plugin when its member and volunteer guides become hard to navigate together, and an API plugin only if it begins publishing a reservation API. Those are responses to project needs, not setup steps every site must follow.
 
-Remove a feature by removing its component import and usage, its browser test, and dependencies used only by that feature. Keep ordinary instructional text available without JavaScript.
+Themes are plugins focused on visual appearance. The community directories below provide options; each guide explains how the local examples and optional additions fit together.
+
+### [Theme paths](./themes/)
+
+Adapt the included appearance or compare community themes for a different identity.
+
+- **Useful when:** the current visual style no longer fits the documentation.
+- **Start with:** `src/styles/custom.css` and the theme guide.
+
+### [Community plugin paths](./community-plugins/)
+
+Explore add-ons for needs such as a crowded sidebar, a published API, or many detailed images.
+
+- **Useful when:** Starlight's built-in features do not solve a specific reader or maintainer problem.
+- **Start with:** the plugin guide and each maintainer's installation instructions.
+
+### [Interactive checks and quizzes](./interactive-checks/)
+
+Use a small check when readers benefit from applying a decision rule or reviewing a few questions.
+
+- **Useful when:** practice or feedback helps readers apply the documentation.
+- **Start with:** `ScenarioCheck.astro`, `StarterQuiz.astro`, and their MDX examples.
+
+### [Accessible media](./accessible-media/)
+
+Pair a useful video with written instructions and a verified transcript.
+
+- **Useful when:** a demonstration adds value that text alone cannot provide.
+- **Start with:** `AccessibleVideo.astro` and the YouTube embed dependency.
+
+### [Images and figures](./images-and-figures/)
+
+Help readers inspect a screenshot or other detailed image.
+
+- **Useful when:** the image contains details that need a closer look.
+- **Start with:** `ScreenshotFigure.astro` and your own image assets.
+
+### [Quality checks](./quality-checks/)
+
+Automate checks for issues that are easy to miss during manual review.
+
+- **Useful when:** broken links, keyboard behavior, or accessibility regressions would be costly.
+- **Start with:** `astro.config.mjs`, the Playwright config, and browser checks.
+
+To remove a feature, delete its imports and usages; remove tests and dependencies only when they exist solely for that feature. Keep essential instructional text available without JavaScript.

@@ -1,0 +1,30 @@
+---
+title: Theme paths
+description: Keep Webcraft's warm light and dark themes, customize their tokens, or explore community themes.
+---
+
+## Start with the included theme
+
+The starter uses Webcraft's visual language: warm paper and ink, herb and copper accents, Labrada headings, IBM Plex Sans body text, and occasional Reggae One accents. The palette has separate light and dark values and keeps Starlight's theme control in place. Font files are self-hosted through Fontsource packages.
+
+Imagine the tool library from the [starter overview](../). It can keep this look while changing the herb-green accent to match its sign and printed membership cards. The theme lives in `src/styles/custom.css`; adjust the `--sl-color-*` and `--webcraft-*` variables there first. This keeps colors consistent across navigation, links, cards, and focus indicators. Prefer changing tokens over adding one-off selectors for individual pages.
+
+<span class="starter-feature">In brief</span>: Treat the included theme as a customizable example, not a requirement of the starter.
+
+## Explore community themes
+
+Starlight's [community themes directory](https://starlight.astro.build/resources/themes/) provides current project links and previews. A theme is a kind of Starlight plugin: it may customize CSS, replace components, or add features. Compare a few visual directions before installing one:
+
+- [Starlight Flexoki](https://delucis.github.io/starlight-theme-flexoki/) for a warm, paper-like palette.
+- [Catppuccin for Starlight](https://starlight.catppuccin.com/) for a soft pastel palette.
+- [Starlight Rapide](https://starlight-theme-rapide.vercel.app/) for a look inspired by the Vitesse editor theme.
+
+These are examples from the community directory, not endorsements. Follow the theme maintainer's installation guide and confirm the required Starlight and Astro versions before adopting it. A complete theme is useful when you want a coordinated visual system or component changes; for a small color or font adjustment, editing this starter's CSS tokens is usually simpler.
+
+## Switch themes carefully
+
+Choose one theme at a time. A complete theme and this starter's custom CSS may both style the same Starlight components, so combining them can produce conflicting colors or layout changes. Keep a copy of your `astro.config.mjs` and `custom.css`, make one change, then review light and dark modes, keyboard focus, zoom, and narrow layouts.
+
+If you remove the included Webcraft styling, remove its `customCss` entry from `astro.config.mjs` and uninstall the three Fontsource packages if you no longer use them. Keep the Starlight theme preference and accessible contrast whichever visual direction you choose.
+
+<span class="starter-feature">In brief</span>: Preview a theme, check compatibility, and change one visual layer at a time.

@@ -1,25 +1,67 @@
 ---
 title: Images and figures
-description: Add an expandable image when readers need to inspect detail.
+description: Distinguish an image from the figure that can present it with a caption.
 ---
 
-Use an image when it answers a reader question that text cannot answer as clearly. Write alternative text for the useful information in the image; do not repeat the caption word for word. Keep surrounding instructions available as text.
+import gardenScene from '../../../assets/mary-and-lloyd-garden.png';
+import ScreenshotFigure from '../../../components/ScreenshotFigure.astro';
+
+## Image and figure are different things
+
+An **image** is the visual asset, usually placed in a page with an `<img>` element. A **figure** is a semantic HTML container that groups a self-contained item—such as an image—with an optional caption in a `<figcaption>`. They are not different image file types, and not every image needs a figure.
+
+Use an image on its own when it fits naturally into the surrounding text and needs no separate caption. Use a figure when the image should be identified, discussed, or given context of its own. `ScreenshotFigure` creates a `<figure>` that contains an expandable image and its caption.
+
+Write alternative text for the useful information conveyed by the image. Use the visible caption for context that helps every reader interpret it; avoid repeating the same wording in both. Keep essential instructions available as text.
+
+## A working figure
+
+This example uses an image already included with the starter. The preview is cropped toward the animal gathering; activate it to open the full scene.
+
+<ScreenshotFigure
+  src={gardenScene}
+  alt="A rabbit, mouse, and small bird gather near a tuxedo cat as a chestnut hawk watches from the fence."
+  caption="Mary and Lloyd at a garden gate, with a winding path and flowering beds around their animal gathering."
+  frame="landscape"
+  position="72% 48%"
+/>
 
 ## Example usage
 
-Place your image in `public/images/`, then use the component in MDX:
+For an image in `src/assets/`, import it in MDX and pass the imported image to the component:
 
 ```mdx
+import gardenScene from '../../../assets/mary-and-lloyd-garden.png';
 import ScreenshotFigure from '../../../components/ScreenshotFigure.astro';
 
 <ScreenshotFigure
-  src="/images/settings-screen.png"
-  alt="Settings page with the notification toggle enabled."
-  caption="The saved notification setting appears enabled in the project settings."
+  src={gardenScene}
+  alt="A rabbit, mouse, and small bird gather near a tuxedo cat as a chestnut hawk watches from the fence."
+  caption="Mary and Lloyd at a garden gate, with a winding path and flowering beds around their animal gathering."
+  frame="landscape"
+  position="72% 48%"
 />
 ```
 
-The image appears in a compact preview. Keyboard and touch users can activate the disclosure to inspect it at its natural size. Avoid tiny text in screenshots when a text explanation or table would be clearer.
+You can also pass a path such as `/images/settings-screen.png` for a file stored under `public/`. Keep the file path and the component's `src` in sync.
+
+## A hypothetical full-featured figure
+
+Imagine a neighborhood tool library explaining where members collect a reserved drill. The map has a clear alt description, a caption with its figure number and takeaway, and a source note. The paragraph after it gives the route in text as well.
+
+<ScreenshotFigure
+  src="/images/tool-library-pickup-map.svg"
+  alt="Floor plan showing the entrance on the left, pickup shelf B in the center, and a return bin on the right, connected by a marked aisle."
+  caption="Figure 1. Follow the marked aisle from the entrance to pickup shelf B, then return tools to the bin near the exit. Source: hypothetical diagram created for this guide."
+  frame="wide"
+  position="center"
+/>
+
+Read the route from left to right: enter the library, collect the reserved tool from shelf B, and return tools to the bin near the exit. This text provides the diagram's essential information without requiring readers to inspect the image.
+
+The preview crops to a useful frame, while opening it reveals the whole image at its natural proportions. The default `landscape` frame suits general captures; choose `wide`, `portrait`, or `square` when the image's shape or subject calls for it. Set `position` to move the crop focus, using CSS object-position values such as `center top` or `50% 35%`.
+
+Keyboard and touch users can activate the disclosure to inspect the complete image. Write alternative text for the information the image contributes, and use the caption for context that helps interpret it. Avoid tiny text in screenshots when a text explanation or table would be clearer.
 
 ## Use and remove
 

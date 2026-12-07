@@ -1,11 +1,11 @@
 ---
-title: Interactive checks
-description: Add a small keyboard-operable self-check with useful feedback.
+title: Interactive checks and quizzes
+description: Choose a lightweight self-check or a dependency-free short quiz.
 ---
 
-Use a self-check when readers need to apply a concept, compare choices, and learn why an answer works. Keep the explanation in the page so the lesson remains useful if JavaScript does not run.
+Use a self-check when readers need to apply a concept, compare choices, and learn why an answer works. This starter includes two dependency-free components: `ScenarioCheck` for one question and `StarterQuiz` for a short multi-question quiz. Keep the reasoning in the page so the lesson remains useful if JavaScript does not run.
 
-## Example
+## One decision with custom feedback
 
 import ScenarioCheck from '../../../components/ScenarioCheck.astro';
 
@@ -21,8 +21,53 @@ import ScenarioCheck from '../../../components/ScenarioCheck.astro';
   ]}
 />
 
-## Use and remove
+`ScenarioCheck` uses native radio inputs in a fieldset, provides a visible focus treatment, and announces feedback through a polite live region. Its `<details>` explanation remains available without JavaScript. Keep questions low-stakes and give specific feedback for each choice.
 
-The component uses native radio inputs in a fieldset, provides a visible focus treatment, and announces feedback through a polite live region. Its `<details>` explanation is available without JavaScript. Keep questions low-stakes and give specific feedback for each choice.
+## A short multi-question quiz
 
-To remove this example, delete the import and component instance above, then remove `src/components/ScenarioCheck.astro` and the related test. No extra package is needed for the component.
+Use `StarterQuiz` when a lesson benefits from a few single-answer and select-all questions, question feedback, a page-level progress count, and retry. It has no added dependency and does not save answers after the page is left or reloaded.
+
+import StarterQuiz from '../../../components/StarterQuiz.astro';
+
+<StarterQuiz
+  id="tool-library-plugin-fit"
+  title="Does this handbook need a plugin yet?"
+  intro="Choose the simplest approach that helps the tool library's readers."
+  questions={[
+    {
+      id: 'short-handbook',
+      prompt: 'The handbook has four pages for one audience. What should its maintainers try first?',
+      type: 'single',
+      correctFeedback: 'Right. A small handbook can use the built-in sidebar while its structure is easy to scan.',
+      incorrectFeedback: 'A plugin adds maintenance. First see whether the built-in sidebar already works.',
+      explanation: 'The built-in sidebar is a good fit for a short handbook with one audience. Revisit plugins if readers later have trouble finding information.',
+      options: [
+        { value: 'builtin', label: 'Keep the built-in sidebar and continue writing useful pages.', correct: true },
+        { value: 'plugin', label: 'Install a sidebar plugin before adding more content.', correct: false },
+      ],
+    },
+    {
+      id: 'published-api',
+      prompt: 'The library now publishes a reservation API. Which project asset could make generated reference documentation useful?',
+      type: 'multiple',
+      correctFeedback: 'Exactly. A maintained API description or typed source gives generated reference pages something reliable to follow.',
+      incorrectFeedback: 'Look for a maintained source of truth before generating reference pages.',
+      explanation: 'An OpenAPI specification or a TypeScript API documented with TypeDoc can be a useful source for generated reference. If neither exists, clear hand-written pages may be simpler.',
+      options: [
+        { value: 'openapi', label: 'A maintained OpenAPI specification for the reservation endpoints.', correct: true },
+        { value: 'typed-source', label: 'A published TypeScript package with a documented API.', correct: true },
+        { value: 'logo', label: 'A new logo for the library.', correct: false },
+      ],
+    },
+  ]}
+/>
+
+The component displays how many questions have answers, checks them together, explains each result, and lets learners retry. The `Show the reasoning` disclosures provide a text route even when JavaScript is unavailable; include the suggested answer in each explanation.
+
+## Choose the right level
+
+- **`ScenarioCheck`:** one low-stakes question with custom feedback for each option.
+- **`StarterQuiz`:** a short multi-question check with single- and multiple-answer questions, explanations, a session score, progress, and retry. It is included in the starter and has no external dependencies or result storage.
+- **[Starlight Quiz](../community-plugins/):** an optional community plugin when a course needs additional question formats, browser-saved progress, or QTI export for a learning management system. Browser-saved progress is not an account-based gradebook, and QTI export is not a live LMS connection.
+
+To remove an example, delete its import and component instance. Remove a component file only if no other page uses it. Neither included component needs an extra package.

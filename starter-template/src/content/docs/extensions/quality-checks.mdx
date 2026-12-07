@@ -11,9 +11,9 @@ The starter includes two layers of automated checks, plus a small Search overrid
 
 ## Browser and accessibility checks
 
-Playwright runs the browser suite against a local Astro server. The sample suite checks relative page navigation, the self-check's keyboard behavior, Axe's WCAG A/AA rule sets on the sample page, and narrow viewport overflow. Axe can find some machine-detectable issues; it cannot certify WCAG conformance or judge whether content, captions, or alternative text are helpful.
+Playwright runs the browser suite against a local Astro server. The sample suite checks relative page navigation, the single-question self-check's keyboard behavior and feedback, Axe's WCAG A/AA rule sets on the sample page, and horizontal overflow at a 320-pixel viewport. It does not currently exercise `StarterQuiz`, the expandable image, or YouTube playback. Axe can find some machine-detectable issues; it cannot certify WCAG conformance or judge whether content, captions, or alternative text are helpful.
 
-After automated checks, manually review keyboard navigation, visible focus, zoom, browser theme preference, narrow and wide layouts, and the accuracy of media captions and transcripts.
+After automated checks, manually review both quiz components with a keyboard, open and close an image disclosure, inspect image framing at narrow and wide sizes, review browser theme preference and zoom, and check the accuracy of media captions and transcripts. Embedded video also depends on the third-party player and its availability.
 
 ## Remove the checks
 

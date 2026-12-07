@@ -1,0 +1,80 @@
+---
+title: Community plugin paths
+description: Find Starlight integrations by the reader or maintainer problem they solve.
+---
+
+## Start with the reader's problem
+
+Starlight's [plugins and integrations directory](https://starlight.astro.build/resources/plugins/) lists official and community-maintained options. It is a directory, not a popularity ranking. Use it to find candidates, then inspect each maintainer's own documentation, release activity, compatibility notes, and license.
+
+Consider a neighborhood tool library's handbook. Its first few pages need no plugin. A plugin becomes useful only when the project reaches a specific point.
+
+### The handbook grows into separate audiences
+
+Members need borrowing instructions while volunteers need maintenance and safety procedures. If the shared sidebar becomes hard to scan, [starlight-sidebar-topics](https://github.com/HiDeoo/starlight-sidebar-topics) can give groups their own navigation context. A short handbook with one audience is usually fine with Starlight's built-in sidebar.
+
+### Readers need to inspect many detailed images
+
+The included [ScreenshotFigure](../images-and-figures/) crops a preview and opens the whole image. If the project needs a general zoom behavior for many Markdown images, consider [starlight-image-zoom](https://github.com/HiDeoo/starlight-image-zoom). Choose one interaction model; using both may duplicate behavior and confuse readers.
+
+### The project publishes an API
+
+If partner organizations use a reservation API and the team already maintains an OpenAPI description, [starlight-openapi](https://github.com/HiDeoo/starlight-openapi) can generate reference pages from it. If a team publishes a TypeScript package for catalog integrations, [starlight-typedoc](https://github.com/HiDeoo/starlight-typedoc) can generate reference pages from TypeScript and TypeDoc. Generated reference helps when its source is stable and intentional; it does not replace task-oriented guides.
+
+If the API has only a few endpoints or no maintained schema, clear hand-written pages may be easier to keep accurate.
+
+### Link maintenance becomes a repeated chore
+
+This starter already uses [starlight-links-validator](https://github.com/HiDeoo/starlight-links-validator) during the build. Link validation can catch broken internal paths as the handbook grows, but it cannot judge whether a link is helpful or current.
+
+### A course needs more than one quick self-check
+
+If the tool library adds a safety course, the included [`ScenarioCheck`](../interactive-checks/) works for one low-stakes question, and [`StarterQuiz`](../interactive-checks/) handles a short set of single- and multiple-answer questions without another dependency. If learners need fill-in-the-blank prompts, browser-saved progress, or QTI export for an LMS, explore [Starlight Quiz](https://github.com/ewels/starlight-quiz).
+
+Its Markdown-based quizzes support per-answer feedback and explanations. The plugin can retain answers in the learner's browser and export QTI for an LMS, but browser storage is not a central gradebook or learner account system. Its maintainers describe accessibility features including fieldsets, live feedback, and keyboard support; review the experience with your own content and theme before relying on it.
+
+For example, installation follows the maintainer's current guide:
+
+```sh
+npm install starlight-quiz
+```
+
+Then add the plugin to the `plugins` array in Starlight configuration and import `Quiz` where a course lesson needs it. See the [plugin documentation](https://ewels.github.io/starlight-quiz/) for current configuration and authoring syntax. Keep `ScenarioCheck` or `StarterQuiz` for small checks if it fits; Starlight Quiz is an additional path, not a required replacement.
+
+For example, a short course checkpoint could use a multi-answer question and a progress panel:
+
+```mdx
+import { Quiz, QuizResults } from 'starlight-quiz/components';
+
+<Quiz title="Choose the useful next step">
+The tool library's handbook has four pages and one audience. What should the maintainers try first?
+
+- [x] Use Starlight's built-in sidebar and keep writing.
+- [ ] Install a sidebar plugin before adding more pages.
+  > A plugin is easier to evaluate once a real navigation problem appears.
+
+Start with the built-in navigation. Revisit the plugin choice if readers later struggle to find material.
+</Quiz>
+
+<QuizResults confetti={false} />
+```
+
+### Updates become article-like
+
+If members want regular news about seasonal hours and new equipment, [starlight-blog](https://github.com/HiDeoo/starlight-blog) may provide article-oriented publishing alongside docs. A short announcements page may be enough if updates are rare.
+
+These examples are selected to show different situations, not ranked by downloads. Starlight's directory also lists options for versioning, video, tags, search, and other needs. Avoid installing a plugin just because it is available or appears in a list.
+
+## Evaluate before installing
+
+Before adding a package, check:
+
+1. **Fit:** Does it solve a reader or maintainer problem that Starlight does not already solve?
+2. **Compatibility:** Does its current documentation support your Astro and Starlight versions and your deployment base path?
+3. **Maintenance:** Are releases, issues, and upgrade instructions clear?
+4. **Reader experience:** Does it work with a keyboard, at narrow widths, and with reduced motion where relevant? Does it add external services, tracking, or user data collection?
+5. **Exit path:** Can you remove the package and return to ordinary Markdown without losing essential information?
+
+Install one integration at a time. Read its setup guide, add the smallest working example, and review the build and user experience before adopting another. Keep the package lockfile updated with your package manager.
+
+<span class="starter-feature">In brief</span>: A plugin is useful when the project's content or publishing workflow creates a problem that the built-in features do not solve well.
