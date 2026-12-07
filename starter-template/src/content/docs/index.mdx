@@ -3,31 +3,50 @@ title: Documentation Starter
 description: A clean Starlight foundation with optional accessible extensions.
 template: splash
 hero:
-  tagline: Start with docs. Add only the extensions that help your readers.
+  tagline: Start with familiar Starlight docs, then add a theme or plugin as your project grows.
   actions:
     - text: Set up your project
       link: getting-started/
       icon: right-arrow
-    - text: Explore extensions
+    - text: Explore themes and plugins
       link: extensions/
       variant: minimal
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
 
-This starter keeps Starlight's familiar documentation experience at the center. Write a page in Markdown, use built-in components when they fit, and add the optional examples only when your project needs them.
+Imagine you are writing the handbook for a neighborhood tool library. It starts with a few pages about joining, borrowing tools, and using them safely. Starlight already gives you a useful home for those instructions: write Markdown first, then add structure, a theme, or a plugin as needs emerge.
 
 ## A small documentation workflow
 
-1. **Explain the task.** Give readers a clear first step and tell them what success looks like.
-2. **Add context.** Use a diagram, screenshot, or short example when prose alone is hard to follow.
-3. **Check the path.** Validate links and try important interactions with a keyboard and a narrow viewport.
+1. **Start with Markdown.** Explain how a member borrows a drill, give a clear first step, and say how to return it.
+2. **Use Starlight's built-ins.** Use steps for a process or an aside for a safety note.
+3. **Match the site's look.** Adapt the included Webcraft theme to the library's identity, or compare another theme if you need a broader redesign.
+4. **Add a plugin when the project needs one.** Separate member and volunteer documentation when one sidebar becomes confusing; publish API reference from a schema when you actually have an API.
+5. **Review the result.** Preview the page, check links, and try important interactions with a keyboard and a narrow viewport.
+
+<span class="starter-feature">In brief</span>: Start simple, then add a theme or plugin when it solves a real project need.
 
 <CardGrid stagger>
   <Card title="Keep the baseline" icon="document">
-    Starlight provides navigation, search, a theme switcher, accessible page structure, and Markdown authoring.
+    Start with Starlight navigation, search, theme controls, Markdown, and built-in components before adding custom code.
   </Card>
-  <Card title="Add useful extensions" icon="puzzle">
-    The extension pages show small, independent examples. Each explains when it helps and how to remove it.
+  <Card title="Choose a theme">
+    <p>Keep or adapt the included Webcraft look, or compare community themes before switching.</p>
+    <a href="extensions/themes/">Explore theme paths</a>
+  </Card>
+  <Card title="Find a plugin" icon="puzzle">
+    <p>For example, split a crowded handbook by audience or publish reference material from an existing API schema.</p>
+    <a href="extensions/community-plugins/">Explore plugin paths</a>
+  </Card>
+  <Card title="Try a quiz" icon="puzzle">
+    Use the included `ScenarioCheck` for one decision or `StarterQuiz` for a short multi-question practice set.
+    <p><a href="extensions/interactive-checks/">Compare the quiz options</a></p>
   </Card>
 </CardGrid>
+
+## Let the documentation grow with the project
+
+The tool library does not need a plugin on day one. When its handbook grows, a [theme](extensions/themes/) can establish a consistent visual identity, and a [plugin](extensions/community-plugins/) can help organize separate audiences or generate reference pages from a source the project already maintains. Start with [Getting started](getting-started/), then choose an add-on when you can explain the need it serves.
+
+<span class="starter-feature">In brief</span>: Keep the simple path simple; let the project's real needs determine what comes next.
