@@ -1,0 +1,430 @@
+@import '@fontsource-variable/labrada/index.css';
+@import '@fontsource-variable/ibm-plex-sans/index.css';
+@import '@fontsource/reggae-one/latin.css';
+
+/* Webcraft's warm paper, ink, herb, copper, and amber palette. */
+:root {
+  color-scheme: light;
+
+  --webcraft-copper: #874d36;
+  --webcraft-bow: #874969;
+  --webcraft-herb: #286a5e;
+  --webcraft-amber: #79561a;
+  --webcraft-title-olive: #34452d;
+  --webcraft-title-gold: #644900;
+  --webcraft-title-sage: #40523a;
+  --webcraft-display-font: 'Labrada Variable', Georgia, serif;
+  --webcraft-feature-font: 'Reggae One', 'Labrada Variable', Georgia, serif;
+
+  --sl-color-white: #302521;
+  --sl-color-gray-1: #40332c;
+  --sl-color-gray-2: #5b4b40;
+  --sl-color-gray-3: #756456;
+  --sl-color-gray-4: #92816e;
+  --sl-color-gray-5: #cbbda7;
+  --sl-color-gray-6: #e7dcc7;
+  --sl-color-gray-7: #efe6d5;
+  --sl-color-black: #f6f0e2;
+
+  --sl-color-accent-low: #deebe0;
+  --sl-color-accent: var(--webcraft-herb);
+  --sl-color-accent-high: #1c5148;
+  --sl-color-text: #392d27;
+  --sl-color-text-accent: #225e53;
+  --sl-color-text-invert: #fffaf0;
+  --sl-color-bg: #f6f0e2;
+  --sl-color-bg-nav: #eee5d2;
+  --sl-color-bg-sidebar: #efe7d8;
+  --sl-color-bg-inline-code: #e9deca;
+  --sl-color-bg-accent: var(--webcraft-herb);
+  --sl-color-hairline: #d9cdb8;
+  --sl-color-hairline-light: #e3d8c4;
+  --sl-color-hairline-shade: #ddd1bc;
+
+  --sl-font: 'IBM Plex Sans Variable', 'Segoe UI', sans-serif;
+  --sl-font-mono: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --webcraft-copper: #e5a078;
+  --webcraft-bow: #cf8aad;
+  --webcraft-herb: #83c5b1;
+  --webcraft-amber: #e4bd69;
+  --webcraft-title-olive: #c5d09b;
+  --webcraft-title-gold: #e0cb8b;
+  --webcraft-title-sage: #b7c69c;
+
+  --sl-color-white: #f8f0df;
+  --sl-color-gray-1: #eee4d1;
+  --sl-color-gray-2: #d4c7b2;
+  --sl-color-gray-3: #ad9f8d;
+  --sl-color-gray-4: #817364;
+  --sl-color-gray-5: #5b4e49;
+  --sl-color-gray-6: #3d3437;
+  --sl-color-gray-7: #30282d;
+  --sl-color-black: #211c20;
+
+  --sl-color-accent-low: #29413c;
+  --sl-color-accent: var(--webcraft-herb);
+  --sl-color-accent-high: #c0e6d9;
+  --sl-color-text: #ede5d6;
+  --sl-color-text-accent: #a9d8c8;
+  --sl-color-text-invert: #172a26;
+  --sl-color-bg: #211c20;
+  --sl-color-bg-nav: #2c2528;
+  --sl-color-bg-sidebar: #2a2528;
+  --sl-color-bg-inline-code: #3b3035;
+  --sl-color-bg-accent: var(--webcraft-herb);
+  --sl-color-hairline: #494044;
+  --sl-color-hairline-light: #5b4e49;
+  --sl-color-hairline-shade: #171416;
+}
+
+.site-title {
+  color: var(--webcraft-title-olive);
+  font-family: var(--webcraft-display-font);
+  font-weight: 900;
+  letter-spacing: 0.025em;
+}
+
+.site-title span {
+  color: var(--webcraft-title-olive);
+}
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .site-title span {
+    background-image: linear-gradient(
+      105deg,
+      var(--webcraft-title-olive),
+      var(--webcraft-title-gold) 52%,
+      var(--webcraft-title-sage)
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.site-title:focus-visible {
+  border-radius: 0.15em;
+  outline: 2px solid var(--webcraft-title-gold);
+  outline-offset: 4px;
+}
+
+.mobile-theme-select starlight-theme-select label {
+  --sl-select-width: 2.25rem !important;
+  --sl-inline-padding: 0.2rem !important;
+  --sl-label-icon-size: 0.875rem !important;
+  --sl-caret-size: 0.75rem !important;
+  height: 2.25rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 999rem;
+  background: var(--sl-color-bg-nav);
+  color: var(--sl-color-text);
+}
+
+.mobile-theme-select starlight-theme-select select {
+  width: 2.65rem;
+  height: 2.25rem;
+  padding: 0;
+  margin: 0;
+  color: transparent;
+}
+
+.mobile-theme-select .label-icon {
+  inset-inline-start: 0.5rem;
+}
+
+.mobile-theme-select .caret {
+  inset-inline-end: 0.3rem;
+}
+
+starlight-theme-select label {
+  border-radius: 0.55rem;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+starlight-theme-select .caret {
+  transition: transform 160ms ease;
+}
+
+starlight-theme-select label:focus-within {
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  starlight-theme-select label:hover {
+    background-color: color-mix(in srgb, var(--sl-color-accent) 10%, var(--sl-color-bg-nav));
+    color: var(--sl-color-text-accent);
+  }
+
+  starlight-theme-select label:hover .caret {
+    transform: translateY(1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  starlight-theme-select label,
+  starlight-theme-select .caret {
+    transition: none;
+  }
+}
+
+
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3,
+.hero h1 {
+  font-family: var(--webcraft-display-font);
+  letter-spacing: -0.015em;
+}
+
+.sl-markdown-content .starter-feature {
+  color: var(--webcraft-copper);
+  font-family: var(--webcraft-feature-font);
+  font-size: 1.02em;
+  font-weight: 400;
+}
+
+.card {
+  border-block-start: 3px solid var(--webcraft-herb);
+  border-radius: 0.85rem;
+}
+
+.card:nth-child(4n + 2) {
+  border-block-start-color: var(--webcraft-copper);
+}
+
+.card:nth-child(4n + 3) {
+  border-block-start-color: var(--webcraft-bow);
+}
+
+.card:nth-child(4n + 4) {
+  border-block-start-color: var(--webcraft-amber);
+}
+
+:focus-visible {
+  outline-color: var(--sl-color-accent);
+}
+
+/* The homepage splash uses its illustration as a full-bleed hero backdrop. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 0;
+  min-height: clamp(34rem, 54vw, 45rem);
+  overflow: hidden;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 1.25rem;
+  padding: 0;
+  background: var(--sl-color-bg);
+  background-image: url('../assets/mary-and-lloyd-garden.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  box-shadow: 0 1.25rem 3rem rgb(48 37 33 / 0.12);
+}
+
+.hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgb(246 240 226 / 0.98) 0%,
+    rgb(246 240 226 / 0.94) 32%,
+    rgb(246 240 226 / 0.76) 48%,
+    rgb(246 240 226 / 0.18) 74%,
+    rgb(246 240 226 / 0.02) 100%
+  );
+  content: '';
+  pointer-events: none;
+}
+
+:root[data-theme='dark'] .hero::after {
+  background: linear-gradient(
+    90deg,
+    rgb(33 28 32 / 0.97) 0%,
+    rgb(33 28 32 / 0.93) 32%,
+    rgb(33 28 32 / 0.76) 48%,
+    rgb(33 28 32 / 0.22) 74%,
+    rgb(33 28 32 / 0.04) 100%
+  );
+}
+
+.hero .stack {
+  position: relative;
+  z-index: 1;
+  align-items: flex-start;
+  width: min(100%, 54rem);
+  max-width: 54rem;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  padding: clamp(2rem, 6vw, 5.75rem);
+  text-align: start;
+}
+
+.hero .copy {
+  align-items: flex-start;
+  gap: 1rem;
+  text-align: start;
+}
+
+.hero .copy > * {
+  max-width: 38ch;
+}
+
+.hero h1 {
+  color: var(--sl-color-white);
+  text-wrap: balance;
+}
+
+.hero .tagline {
+  width: 100%;
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  background: linear-gradient(
+    100deg,
+    rgb(246 240 226 / 0.97),
+    rgb(246 240 226 / 0.88)
+  );
+  color: #392d27;
+  line-height: 1.55;
+  box-shadow: 0 0.2rem 0.8rem rgb(48 37 33 / 0.08);
+}
+
+.hero .actions {
+  justify-content: flex-start;
+  gap: 0.75rem;
+}
+
+.hero .actions .minimal {
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 999rem;
+  padding: 0.7rem 1.1rem;
+  background: color-mix(in srgb, var(--sl-color-bg) 90%, transparent);
+  color: var(--sl-color-text);
+  text-decoration: none;
+}
+
+.hero .actions .minimal:hover {
+  border-color: var(--sl-color-text-accent);
+  background: var(--sl-color-bg);
+}
+
+@media (max-width: 49.999rem) {
+  .hero {
+    min-height: 0;
+    grid-template-rows: minmax(14rem, auto) auto;
+    background-image: none;
+  }
+
+  .hero::before {
+    display: block;
+    grid-row: 1;
+    grid-column: 1;
+    width: 100%;
+    aspect-ratio: 1664 / 1024;
+    background-image: url('../assets/mary-and-lloyd-garden.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-color: #f6f0e2;
+    content: '';
+  }
+
+  .hero::after {
+    display: none;
+  }
+
+  .hero .stack {
+    display: contents;
+  }
+
+  .hero .copy {
+    grid-row: 1;
+    grid-column: 1;
+    align-self: start;
+    width: 56%;
+    max-width: 15rem;
+    gap: 0.75rem;
+    padding: clamp(0.85rem, 4vw, 1.35rem);
+  }
+
+  .hero h1 {
+    color: #302521;
+    font-size: clamp(1.65rem, 7.2vw, 2.3rem);
+    line-height: 1.15;
+  }
+
+  .hero .tagline {
+    color: #392d27;
+    font-size: clamp(0.78rem, 3.5vw, 0.95rem);
+    line-height: 1.4;
+  }
+
+  .hero .actions {
+    grid-row: 2;
+    grid-column: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    gap: 0.65rem;
+    padding: 1rem clamp(1rem, 5vw, 1.5rem) 1.25rem;
+    background: var(--sl-color-bg);
+  }
+
+  .hero .actions > a {
+    justify-content: center;
+    width: 100%;
+    min-height: 3rem;
+    text-align: center;
+  }
+}
+
+/* Give very narrow phones a dedicated hero composition instead of squeezing
+   the copy into the illustration's open space. */
+@media (max-width: 25rem) {
+  .hero {
+    grid-template-rows: auto auto auto;
+  }
+
+  .hero::before {
+    grid-row: 1;
+    aspect-ratio: 1664 / 1024;
+    background-size: contain;
+  }
+
+  .hero .copy {
+    grid-row: 2;
+    width: 100%;
+    max-width: none;
+    gap: 0.65rem;
+    padding: 0.9rem 1rem 0.75rem;
+    background: var(--sl-color-bg);
+  }
+
+  .hero h1 {
+    color: var(--sl-color-text);
+    font-size: clamp(1.5rem, 7.8vw, 1.85rem);
+    line-height: 1.12;
+  }
+
+  .hero .tagline {
+    font-size: 0.9rem;
+  }
+
+  .hero .actions {
+    grid-row: 3;
+    padding: 0.5rem 1rem 1rem;
+  }
+}
