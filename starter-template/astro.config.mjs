@@ -16,7 +16,9 @@ export default defineConfig({
       title: 'Documentation Starter',
       disable404Route: true,
       description: 'A starter for clear, accessible project documentation.',
+      customCss: ['./src/styles/custom.css'],
       components: {
+        Header: './src/components/StarterHeader.astro',
         Search: './src/components/AccessibleSearch.astro',
       },
       // Relative links stay portable between the local root and GitHub Pages' repository base.
@@ -24,7 +26,14 @@ export default defineConfig({
       sidebar: [
         { label: 'Start here', items: ['index', 'getting-started'] },
         {
-          label: 'Extensions',
+          label: 'Themes and plugins',
+          items: [
+            { label: 'Theme paths', slug: 'extensions/themes' },
+            { label: 'Plugin paths', slug: 'extensions/community-plugins' },
+          ],
+        },
+        {
+          label: 'Optional extensions',
           items: [
             { label: 'Overview', slug: 'extensions' },
             { label: 'Interactive checks', slug: 'extensions/interactive-checks' },
