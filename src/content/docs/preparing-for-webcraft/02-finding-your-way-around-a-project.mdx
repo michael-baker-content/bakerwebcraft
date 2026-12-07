@@ -1,0 +1,118 @@
+---
+title: Finding your way around a project
+description: Recognize common website files and understand how a project folder is organized.
+sidebar:
+  label: Finding your way around a project
+  order: 2
+---
+
+import AccessibleVideo from '../../../components/AccessibleVideo.astro';
+
+## In this lesson
+
+I'm Rob. I keep my songs in a folio so I can find the lyrics, tune, and notes when I need them. Now I'm learning how website files are organized and why it helps to know each file's job before I make a change.
+
+<figure class="webcraft-lesson-figure">
+  <img
+    src="/images/preparing-for-webcraft/02-project-folio-rob-clay.png"
+    alt="Rob and Clay sort a project folio together at the potion workshop table."
+    loading="lazy"
+  />
+  <figcaption>Rob and Clay organize the pieces of a project so each one is easier to find.</figcaption>
+</figure>
+
+<p className="section-brief"><strong>In brief:</strong> Use Rob's music folio as a guide to why organized project files make changes easier to manage.</p>
+
+## Before you watch
+
+This lesson uses a simple HTML and CSS project. Projects built with Astro or another framework may include extra folders and configuration. The goal is to recognize the roles files play, not to memorize one folder layout.
+
+<p className="section-brief"><strong>In brief:</strong> Focus on file roles while remembering that framework projects may arrange those files differently.</p>
+
+## Watch
+
+<AccessibleVideo
+  id="ta3Oxx7Yqbo"
+  title="HTML & CSS for Beginners Part 7: File Structure"
+  playLabel="Play HTML and CSS for Beginners Part 7: File Structure by Kevin Powell"
+  sourceUrl="https://www.youtube.com/watch?v=ta3Oxx7Yqbo"
+  captionStatus="unverified"
+/>
+
+As you watch, notice:
+
+- Which file appears to be the starting page?
+- Where are styles and image assets kept?
+- What needs to change when a file is moved to a different folder?
+
+<p className="section-brief"><strong>In brief:</strong> Notice the starting page, where styles and images live, and what can break when files move.</p>
+
+## The idea
+
+A project folder is the working collection of files for a site. HTML commonly describes page content and structure; CSS describes visual presentation; JavaScript can add behavior. Images, fonts, and other media are assets. A README or similar guide may explain the project, while configuration files tell tools how to work with it.
+
+Names and layouts vary. In a framework project, source content might be under `src/`, public files under `public/`, and a package manifest such as `package.json` may list tools and commands. Those files have different roles from the content a visitor sees.
+
+<p className="section-brief"><strong>In brief:</strong> Distinguish the roles of content, styling, behavior, assets, project notes, and configuration.</p>
+
+## Guided example
+
+When I open this fictional project, I find:
+
+```text
+workshop-site/
+├── index.html          starting page
+├── styles.css          visual rules
+├── scripts/
+│   └── menu.js         optional page behavior
+├── images/
+│   └── class-room.jpg  image asset
+└── README.md           project notes
+```
+
+The browser can load `index.html`; that page can refer to the stylesheet, script, and image by their paths. If I move `class-room.jpg`, I may also need to update the path that refers to it.
+
+<p className="section-brief"><strong>In brief:</strong> See how a page file refers to its stylesheet, script, and image assets by path.</p>
+
+## Try it
+
+Can you help me match each file to its likely role?
+
+- `about.html`
+- `site.css`
+- `logo.svg`
+- `app.js`
+- `README.md`
+
+### Compare your result
+
+- `about.html`: page structure and content.
+- `site.css`: presentation.
+- `logo.svg`: image asset.
+- `app.js`: behavior.
+- `README.md`: project guidance.
+
+There can be exceptions. A filename gives you a clue; opening it and checking references tells you more.
+
+<p className="section-brief"><strong>In brief:</strong> Review likely file roles and remember to follow references when a filename alone is not enough.</p>
+
+<p className="section-brief"><strong>In brief:</strong> Match familiar website filenames to the jobs they most likely perform.</p>
+
+## Check your understanding
+
+1. Which file would you inspect first to find the words on a simple page?
+2. If an image stops appearing after someone moves it, what relationship should they check?
+
+<p className="section-brief"><strong>In brief:</strong> Check whether you can locate page text and trace an image reference.</p>
+
+## Takeaway
+
+Learn a project's layout before editing. Identify the file's job and its references so a small change stays small.
+
+<p className="section-brief"><strong>In brief:</strong> Learn the project's layout and references before editing a file.</p>
+
+## Next
+
+Continue to [Make a change and preview it](/preparing-for-webcraft/03-make-a-change-and-preview-it/).
+
+<p className="section-brief"><strong>In brief:</strong> Use the file map as the starting point for a small local change and preview.</p>

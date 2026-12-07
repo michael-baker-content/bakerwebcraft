@@ -1,0 +1,105 @@
+---
+title: Make a change and preview it
+description: Learn the local edit, save, preview, and review cycle.
+sidebar:
+  label: Make a change and preview it
+  order: 3
+---
+
+import AccessibleVideo from '../../../components/AccessibleVideo.astro';
+
+## In this lesson
+
+I'm Michael. Lloyd has settled on his perch while I check a small change to the workshop site. I want to see what the page looks like on my computer before anyone else sees it, so I make one edit, save it, and inspect the local preview.
+
+<figure class="webcraft-lesson-figure">
+  <img
+    src="/images/preparing-for-webcraft/03-local-preview-michael-lloyd.png"
+    alt="Michael faces his monitor as Lloyd, a dark kite, perches nearby. The screen shows a potion website with bird-themed tiles, while a separate public notice still shows an earlier version."
+    loading="lazy"
+  />
+  <figcaption>Michael checks a local draft while the public workshop notice still shows an earlier version.</figcaption>
+</figure>
+
+<p className="section-brief"><strong>In brief:</strong> Follow Michael's small website edit from a local file to a browser preview, with Lloyd watching.</p>
+
+## Before you watch
+
+The video demonstrates Visual Studio Code and its Live Server extension. Those are one way to preview a simple HTML page locally. Other projects may use a different editor or a project-specific preview command; the general workflow is still to make a local change and inspect its result before publishing.
+
+<p className="section-brief"><strong>In brief:</strong> Separate the video-specific Live Server setup from the general habit of previewing local work.</p>
+
+## Watch
+
+<AccessibleVideo
+  id="_Tl-6HeV0Rc"
+  title="Live Server Extension for Visual Studio Code | Full Tutorial"
+  playLabel="Play Live Server Extension for Visual Studio Code by Coding with Estefania"
+  sourceUrl="https://www.youtube.com/watch?v=_Tl-6HeV0Rc"
+  captionStatus="unverified"
+/>
+
+As you watch, notice:
+
+- What does the local preview let the creator inspect?
+- What happens in the browser after a file is saved?
+- Which parts are specific to this extension, and which are useful in other workflows?
+
+<p className="section-brief"><strong>In brief:</strong> Observe what the preview shows after saving and identify which steps apply beyond this extension.</p>
+
+## The idea
+
+A local preview is a way to view your work on your own computer before it is published. A small edit is easier to understand and review than several unrelated changes at once. Saving gives the preview a chance to reflect the latest file; the browser then lets you inspect what a visitor might see.
+
+The preview is not the same as a live site. It may not include the production server, real accounts, or external services. Treat it as a useful check of the work you can see, not proof that every part of a site is ready.
+
+<p className="section-brief"><strong>In brief:</strong> Understand what a local preview helps you inspect and what it cannot prove about a live site.</p>
+
+## Guided example
+
+On my sample page, I start with this heading:
+
+```html
+<h1>Workshop recipes</h1>
+```
+
+I change it to:
+
+```html
+<h1>Recipes for new potion makers</h1>
+```
+
+After saving, I inspect the preview. I check that the new heading appears, remains readable at a narrow browser width, and has not pushed nearby content out of place. Lloyd seems interested in the screen, but I still need to do the checking.
+
+<p className="section-brief"><strong>In brief:</strong> Trace one heading edit through saving, checking the preview, and looking at a narrow layout.</p>
+
+## Try it
+
+Use the sample change above as a mental walkthrough, or try it in a local sample project if you already have one. Do not edit a live website. Before changing anything, identify the page file; after the edit, compare the preview with the intended result.
+
+### Compare your result
+
+You should be able to point to the edited heading and explain how you checked it in the preview. If the change does not appear, confirm that the right file was saved and that the preview is showing the correct project.
+
+<p className="section-brief"><strong>In brief:</strong> Confirm that you can identify the saved edit and diagnose why it might not appear in the preview.</p>
+
+<p className="section-brief"><strong>In brief:</strong> Practice the edit-and-review cycle safely without changing a live website.</p>
+
+## Check your understanding
+
+1. Why preview a change before publishing it?
+2. Name one thing a local preview can help you check and one thing it may not prove.
+
+<p className="section-brief"><strong>In brief:</strong> Explain why to preview a change and name one limit of that preview.</p>
+
+## Takeaway
+
+Make one clear change, save it, and inspect the local result. This gives you a safer place to catch visible issues before a site is published.
+
+<p className="section-brief"><strong>In brief:</strong> Make one change at a time and inspect its local result before publishing.</p>
+
+## Next
+
+Continue to [Keep track and publish carefully](/preparing-for-webcraft/04-keep-track-and-publish-carefully/).
+
+<p className="section-brief"><strong>In brief:</strong> Continue from local review to tracking project history and publishing.</p>

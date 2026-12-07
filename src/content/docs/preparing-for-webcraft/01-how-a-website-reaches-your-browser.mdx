@@ -1,0 +1,101 @@
+---
+title: How a website reaches your browser
+description: Follow the basic journey from a website address to a page in your browser.
+sidebar:
+  label: How a website reaches your browser
+  order: 1
+---
+
+import AccessibleVideo from '../../../components/AccessibleVideo.astro';
+
+## In this lesson
+
+I'm Adam. My goofy little pup has darted ahead through the workshop, and I'm following his trail to the right room. For this lesson, I trace a different kind of route: how a browser request finds a website and brings its page back.
+
+<figure class="webcraft-lesson-figure">
+  <img
+    src="/images/preparing-for-webcraft/01-web-route-adam.png"
+    alt="Adam follows a glowing trail through the workshop while his small dark puppy runs ahead and Afi watches nearby."
+    loading="lazy"
+  />
+  <figcaption>Adam and his pup trace how a request finds its way to the workshop site.</figcaption>
+</figure>
+
+<p className="section-brief"><strong>In brief:</strong> Follow Adam's puppy through the workshop as a simple analogy for how a browser request reaches a website.</p>
+
+## Before you watch
+
+You do not need networking experience. Keep one simple distinction in mind: the **internet** is the connected system that carries information, while the **web** is one service that uses it to deliver pages and other resources.
+
+<p className="section-brief"><strong>In brief:</strong> Establish the difference between the internet as a connected system and the web as one service that uses it.</p>
+
+## Watch
+
+<AccessibleVideo
+  id="7_LPdttKXPc"
+  title="How the Internet Works in 5 Minutes"
+  playLabel="Play How the Internet Works in 5 Minutes by Aaron Titus"
+  sourceUrl="https://www.youtube.com/watch?v=7_LPdttKXPc"
+  posterQuality="default"
+  captionStatus="unverified"
+/>
+
+As you watch, notice:
+
+- Which computer asks for information, and which computer responds?
+- What job do routers do as information travels?
+- What does a human-readable address help us do?
+
+<p className="section-brief"><strong>In brief:</strong> Watch for the roles of the requesting computer, responding computer, routers, and human-readable address.</p>
+
+## The idea
+
+A browser requests website resources from a server. The internet carries that request and the server's response. A domain name gives people a memorable way to reach a site; DNS helps translate that name into the address computers use. The browser then reads the returned files and displays the page.
+
+This is a simplified map. Real sites may use several servers and services, but the basic request-and-response idea still helps you ask useful questions: Which site did I reach? Where did its content come from? What did my browser receive?
+
+<p className="section-brief"><strong>In brief:</strong> Connect a domain and DNS lookup to the browser's request, the server's response, and the rendered page.</p>
+
+## Guided example
+
+I enter `https://workshop.example/recipes` in my browser. Here is the simplified journey:
+
+1. My browser uses the domain name to find where the site can be reached.
+2. It requests the recipe page and related resources.
+3. A host returns the files or page response.
+4. My browser interprets the response and displays the page.
+
+The `.example` address is fictional and is used only to explain the process.
+
+<p className="section-brief"><strong>In brief:</strong> Walk through a fictional recipe-page visit to see how a browser finds and displays a page.</p>
+
+## Try it
+
+Without opening a website or changing any settings, sketch four boxes labeled **browser**, **domain/DNS**, **host/server**, and **page**. Draw arrows for the request and response. Add one sentence describing what DNS helps with.
+
+### Compare your result
+
+The browser starts the request; DNS helps resolve the name; a host or server supplies the requested page resources; the browser presents them. The network carries information in both directions. Your sketch may show DNS as a helper beside the path rather than as a stop every page request visibly makes.
+
+<p className="section-brief"><strong>In brief:</strong> Compare your diagram with a model that treats DNS as a helper rather than a visible stop on every request.</p>
+
+<p className="section-brief"><strong>In brief:</strong> Draw a simple request-and-response map and explain DNS in your own words.</p>
+
+## Check your understanding
+
+1. In your own words, how are the internet and the web related?
+2. If the browser can reach a server but the requested page is missing, which part of the journey might still be working?
+
+<p className="section-brief"><strong>In brief:</strong> Use two reflection questions to check that you can distinguish the web from the internet and a server from a missing page.</p>
+
+## Takeaway
+
+A website visit is a request for resources and a response that the browser turns into a page. Knowing that path makes hosting and security choices easier to discuss.
+
+<p className="section-brief"><strong>In brief:</strong> Keep the basic request-and-response path in mind when reasoning about hosting and security.</p>
+
+## Next
+
+Continue to [Finding your way around a project](/preparing-for-webcraft/02-finding-your-way-around-a-project/).
+
+<p className="section-brief"><strong>In brief:</strong> Move from the network path to the files that make up a website project.</p>

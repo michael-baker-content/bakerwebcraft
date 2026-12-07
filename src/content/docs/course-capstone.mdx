@@ -34,6 +34,8 @@ The available release evidence is:
 - No one has yet tried cancellation through the deployed Preview.
 - Payment processing, email, storage, and sign-in have not been mapped for Preview.
 
+<p className="section-brief"><strong>In brief:</strong> Review the fictional cancellation release and identify the state, environment, and verification gaps that shape the capstone.</p>
+
 ## Your release review
 
 Work through each task and write a short artifact. The artifacts should let another developer understand the decision without needing a meeting.
@@ -44,11 +46,15 @@ Write what an accepted cancellation changes and what must remain separate. Inclu
 
 **Artifact:** one or two sentences, or a small state table.
 
+<p className="section-brief"><strong>In brief:</strong> Define how cancellation affects the workshop seat and keep payment-refund status separate.</p>
+
 ### 2. Environment boundary
 
 Create a Preview/Production map for the database and runtime identity. Add rows for payment processing (including whether Preview uses a test mode), email, storage, sign-in, and deployment settings even though the scenario does not specify their providers. Mark each as `test`, `production`, or `unknown-must verify`. Note that a database branch can still contain copied personal data.
 
 **Artifact:** a resource map with no secret values.
+
+<p className="section-brief"><strong>In brief:</strong> Map Preview and Production resources, flag unknown services, and account for potentially copied data.</p>
 
 ### 3. Evidence and next check
 
@@ -58,17 +64,25 @@ Use the timed-gallery screenshot in [lesson 3](/03-evidence-and-tests/) as a com
 
 **Artifact:** an evidence table with columns for check, supports, limit, and next action, plus a one-sentence reading of the Sketchlet screenshot.
 
+<p className="section-brief"><strong>In brief:</strong> Explain what each signal supports, identify its limit, and choose the check that closes the release gap.</p>
+
 ### 4. Interface wording
 
 Write the message the attendee should see while the refund is pending. Include what changed and what remains unresolved. State one way to ensure the same information is available to keyboard and screen-reader users.
 
 **Artifact:** one status message and one accessibility check.
 
+<p className="section-brief"><strong>In brief:</strong> Write an accurate cancellation status that communicates the pending refund accessibly.</p>
+
 ### 5. Handoff
 
 Draft a short release note with the branch/commit placeholder, deployment state, checks performed, results, limits, and next action. Keep unknown items explicit. Do not claim that the release is verified merely because the deployment is Ready.
 
 **Artifact:** a release card someone else can act on.
+
+<p className="section-brief"><strong>In brief:</strong> Record the release state, evidence, uncertainties, and next action in a note someone else can use.</p>
+
+<p className="section-brief"><strong>In brief:</strong> Create five small artifacts that make the decision, checks, and remaining work understandable to another maintainer.</p>
 
 ## Self-review rubric
 
@@ -86,6 +100,8 @@ Choose one level per row. `Clear` means another person can act on your artifact 
 | Handoff | State, evidence, limits, unknowns, and next action are explicit | A few fields are missing | Ready is presented as complete verification |
 
 </div>
+
+<p className="section-brief"><strong>In brief:</strong> Use the rubric to check whether each artifact is specific, evidence-based, and actionable.</p>
 
 ## Compare your reasoning
 
@@ -111,6 +127,10 @@ Choose one level per row. `Clear` means another person can act on your artifact 
   A good handoff names the commit and deployment, the Preview identity and resources used, the exact flow checked and result, any limits, unknown service mappings, and the next action. Replace these suggestions with evidence you actually collected.
 </details>
 
+<p className="section-brief"><strong>In brief:</strong> Compare your next-check choice with the scenario's central gap between local or mocked evidence and deployed behavior.</p>
+
 ## Keep going
 
 Use the five lesson exercises to adapt these artifacts to your own project. If you are building a course, reuse the pattern: scenario → decision → evidence → limit → learner artifact. Starlight's Markdown components such as asides and disclosure blocks can keep optional explanations close to the exercise without interrupting the main lesson.
+
+<p className="section-brief"><strong>In brief:</strong> Carry the course's scenario-to-evidence pattern into your own project or teaching materials.</p>

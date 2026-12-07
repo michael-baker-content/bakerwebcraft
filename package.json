@@ -14,8 +14,9 @@
   "dependencies": {
     "@astrojs/starlight": "latest",
     "@fontsource/atkinson-hyperlegible": "^5.3.0",
-    "@fontsource/m-plus-rounded-1c": "^5.3.0",
     "@fontsource/reggae-one": "^5.3.1",
+    "@fontsource-variable/labrada": "^5.3.0",
+    "@fontsource-variable/ibm-plex-sans": "^5.3.0",
     "astro": "latest",
     "starlight-links-validator": "^0.27.0",
     "starlight-videos": "^0.5.0"

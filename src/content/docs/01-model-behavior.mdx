@@ -1,6 +1,6 @@
 ---
 title: The Seat Is Free. Why Is the Workshop Still Full?
-description: Ari's cancellation says complete, but the seat is still unavailable. Model seat and refund states before changing the system.
+description: Afi's cancellation says complete, but the seat is still unavailable. Model seat and refund states before changing the system.
 sidebar:
   label: The seat is still full
   order: 2
@@ -10,7 +10,7 @@ import StateMatrix from '../../components/course-illustrations/StateMatrix.astro
 import ScenarioCheck from '../../components/ScenarioCheck.astro';
 import ScreenshotFigure from '../../components/ScreenshotFigure.astro';
 
-At Workshop Desk, Ari is trying to free a cancelled seat before the next session fills. The page says the reservation is cancelled, but the seat remains unavailable and the payment refund is still pending. Ari isn't sure which records the cancellation should change. That uncertainty is the cue to define the state changes before adjusting the database or wording.
+At Workshop Desk, Afi is trying to free a cancelled seat before the next session fills. The page says the reservation is cancelled, but the seat remains unavailable and the payment refund is still pending. Afi isn't sure which records the cancellation should change. That uncertainty is the cue to define the state changes before adjusting the database or wording.
 
 Sketchlet's moderation flow shows the same modeling problem in a different product setting.
 
@@ -43,6 +43,8 @@ This table is a small state model. It is a plain-language description of what th
   ]}
 />
 
+<p className="section-brief"><strong>In brief:</strong> Separate drawing visibility from report status so each action changes only its intended state.</p>
+
 ## Read a screen as one state snapshot
 
 The timed game offers another way to practice state modeling. The screen below shows round 1 of 3, the prompt “a dragon,” a five-minute round, and a Start drawing action. It does not show whether the timer starts before or after that action, where an unfinished drawing is stored, or what the next round will do.
@@ -57,6 +59,8 @@ The timed game offers another way to practice state modeling. The screen below s
 
 Before changing code, turn the unknowns into product rules: when does the timer start, what happens when the player pauses, and what must be retained if they leave before the round ends? Each rule can then become a focused test.
 
+<p className="section-brief"><strong>In brief:</strong> Use what a screenshot shows while keeping hidden behavior and transitions marked as unknown.</p>
+
 ## The code worked; the message did not
 
 The moderation implementation already treated visibility and report status independently. A later review found that the confirmation text incorrectly implied that a report remained open after a visibility change. That was wrong when an administrator was reviewing a report that had already been resolved.
@@ -66,8 +70,10 @@ The fix changed the message to say that report status was unchanged. A mocked br
 That was a product improvement, not a repair to broken state transitions. The interface now describes the result more accurately, and the regression helps keep the rule clear as the review flow changes.
 
 :::note[Sketchlet stack connection]
-The moderation rule crosses Sketchlet's vanilla JavaScript interface, its API, and PostgreSQL on Neon. Ari's question is whether cancelling a seat should also issue a refund. Ari can define the rule this way: an accepted cancellation releases the seat; refund status stays separate and changes to complete only after the payment provider confirms it. The browser regression checks the request and message for mocked states; database and runtime-role checks answer separate questions about persisted state and permissions.
+The moderation rule crosses Sketchlet's vanilla JavaScript interface, its API, and PostgreSQL on Neon. Afi's question is whether cancelling a seat should also issue a refund. Afi can define the rule this way: an accepted cancellation releases the seat; refund status stays separate and changes to complete only after the payment provider confirms it. The browser regression checks the request and message for mocked states; database and runtime-role checks answer separate questions about persisted state and permissions.
 :::
+
+<p className="section-brief"><strong>In brief:</strong> See how interface wording can be inaccurate even when the underlying state changes are correct.</p>
 
 ## Turn a rule into a test plan
 
@@ -85,6 +91,8 @@ The interface test used mocked API responses, a technique supported by [Playwrig
 :::tip[Another example]
 In a repair-ticket app, closing a ticket should not automatically mark the device as repaired.
 :::
+
+<p className="section-brief"><strong>In brief:</strong> Translate the state rule into focused checks for what changes, what stays the same, and what people see.</p>
 
 ## Try it on your own feature
 
@@ -104,3 +112,4 @@ Choose one action in your site that affects more than one thing. Write a two-col
 
 **Takeaway:** A precise product rule makes implementation, tests, and interface wording easier to align.
 
+<p className="section-brief"><strong>In brief:</strong> Apply the same state-separation method to one action in a project you know.</p>

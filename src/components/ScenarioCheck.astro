@@ -25,33 +25,35 @@ const { id, question, options, answer, correctFeedback } = Astro.props;
   aria-describedby={`${id}-hint ${id}-result`}
 >
   <legend>{question}</legend>
-  <p class="scenario-check__hint" id={`${id}-hint`}>Choose one answer, then check your reasoning.</p>
+  <div class="scenario-check__panel">
+    <p class="scenario-check__hint" id={`${id}-hint`}>Choose one answer, then check your reasoning.</p>
 
-  <div class="scenario-check__options">
-    {options.map((option) => (
-      <label class="scenario-check__option">
-        <input
-          type="radio"
-          name={id}
-          value={option.value}
-          data-feedback={option.feedback}
-        />
-        <span>{option.label}</span>
-      </label>
-    ))}
+    <div class="scenario-check__options">
+      {options.map((option) => (
+        <label class="scenario-check__option">
+          <input
+            type="radio"
+            name={id}
+            value={option.value}
+            data-feedback={option.feedback}
+          />
+          <span>{option.label}</span>
+        </label>
+      ))}
+    </div>
+
+    <button class="scenario-check__button" type="button" data-check hidden>Check answer</button>
+    <p class="scenario-check__result" id={`${id}-result`} data-result role="status" aria-live="polite" aria-atomic="true"></p>
+
+    <details class="scenario-check__answer">
+      <summary>Show the reasoning</summary>
+      <p>{correctFeedback}</p>
+    </details>
+
+    <noscript>
+      <p class="scenario-check__noscript">JavaScript is off, so use "Show the reasoning" to review the suggested answer.</p>
+    </noscript>
   </div>
-
-  <button class="scenario-check__button" type="button" data-check hidden>Check answer</button>
-  <p class="scenario-check__result" id={`${id}-result`} data-result role="status" aria-live="polite" aria-atomic="true"></p>
-
-  <details class="scenario-check__answer">
-    <summary>Show the reasoning</summary>
-    <p>{correctFeedback}</p>
-  </details>
-
-  <noscript>
-    <p class="scenario-check__noscript">JavaScript is off, so use “Show the reasoning” to review the suggested answer.</p>
-  </noscript>
 </fieldset>
 
 <script>
@@ -80,40 +82,60 @@ const { id, question, options, answer, correctFeedback } = Astro.props;
 
 <style>
   .scenario-check {
-    margin-block: 1.5rem;
-    border: 1px solid var(--sl-color-hairline-light);
-    border-radius: 0.9rem;
-    padding: 1rem 1.1rem;
-    background: var(--sl-color-bg-sidebar);
+    min-inline-size: 0;
+    margin-block: 1.1rem 1.25rem;
+    border: 0;
+    padding: 0;
   }
 
   .scenario-check legend {
-    max-width: 100%;
-    padding-inline: 0.25rem;
-    color: var(--sl-color-text);
-    font-weight: 700;
+    display: block;
+    width: 100%;
+    margin: 0 0 0.5rem;
+    padding: 0;
+    color: var(--sl-color-text-accent);
+    font-family: var(--shop-accent-font);
+    font-size: var(--sl-text-lg);
+    line-height: 1.35;
+    font-weight: 400;
+  }
+
+  .scenario-check__panel {
+    border: 1px solid var(--sl-color-hairline-light);
+    border-inline-start: 3px solid var(--shop-copper);
+    border-radius: 0.75rem;
+    padding: clamp(0.7rem, 2vw, 0.9rem);
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--shop-herb) 8%, var(--sl-color-bg-sidebar)),
+      var(--sl-color-bg-sidebar) 65%
+    );
   }
 
   .scenario-check__hint,
   .scenario-check__noscript {
-    margin-block: 0.35rem 0.85rem;
+    margin: 0;
     color: var(--sl-color-gray-3);
     font-size: var(--sl-text-sm);
   }
 
+  .scenario-check__hint {
+    margin-block-end: 0.6rem;
+  }
+
   .scenario-check__options {
     display: grid;
-    gap: 0.55rem;
+    gap: 0.4rem;
   }
 
   .scenario-check__option {
     display: flex;
     align-items: flex-start;
-    gap: 0.7rem;
+    gap: 0.6rem;
     border: 1px solid var(--sl-color-hairline-light);
-    border-radius: 0.65rem;
-    padding: 0.7rem 0.8rem;
-    background: var(--sl-color-bg);
+    border-radius: 0.55rem;
+    padding: 0.55rem 0.65rem;
+    background: color-mix(in srgb, var(--shop-amber) 5%, var(--sl-color-bg));
     cursor: pointer;
   }
 
@@ -125,14 +147,14 @@ const { id, question, options, answer, correctFeedback } = Astro.props;
   .scenario-check__option input {
     flex: 0 0 auto;
     margin-block-start: 0.3rem;
-    accent-color: var(--sl-color-accent);
+    accent-color: var(--shop-herb);
   }
 
   .scenario-check__button {
-    margin-block-start: 0.9rem;
+    margin-block-start: 0.65rem;
     border: 0;
     border-radius: 0.55rem;
-    padding: 0.6rem 0.9rem;
+    padding: 0.5rem 0.75rem;
     background: var(--sl-color-bg-accent);
     color: var(--sl-color-text-invert);
     font: inherit;
@@ -146,18 +168,29 @@ const { id, question, options, answer, correctFeedback } = Astro.props;
   }
 
   .scenario-check__result {
-    min-height: 1.5em;
-    margin-block: 0.8rem 0;
+    margin: 0;
     color: var(--sl-color-text);
     font-weight: 600;
   }
 
+  .scenario-check__result:not(:empty) {
+    margin-block-start: 0.55rem;
+  }
+
   .scenario-check__answer {
-    margin-block-start: 0.85rem;
+    margin-block-start: 0.65rem;
   }
 
   .scenario-check__answer summary {
     color: var(--sl-color-text-accent);
     cursor: pointer;
+  }
+
+  .scenario-check__answer p {
+    margin-block: 0.4rem 0;
+  }
+
+  .scenario-check__noscript {
+    margin-block-start: 0.55rem;
   }
 </style>

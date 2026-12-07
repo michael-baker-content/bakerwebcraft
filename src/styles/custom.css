@@ -1,5 +1,6 @@
+@import '@fontsource-variable/labrada/index.css';
+@import '@fontsource-variable/ibm-plex-sans/index.css';
 @import '@fontsource/reggae-one/latin.css';
-@import '@fontsource/m-plus-rounded-1c/latin-700.css';
 @import '@fontsource/atkinson-hyperlegible/latin-400.css';
 @import '@fontsource/atkinson-hyperlegible/latin-700.css';
 
@@ -13,8 +14,9 @@
   --shop-herb: #83c5b1;
   --shop-amber: #e4bd69;
   --shop-ink: #211c20;
-  --shop-display-font: 'Reggae One', sans-serif;
-  --shop-heading-font: 'M PLUS Rounded 1c', sans-serif;
+  --shop-display-font: 'Labrada Variable', Georgia, serif;
+  --shop-heading-font: 'Labrada Variable', Georgia, serif;
+  --shop-accent-font: 'Reggae One', 'Labrada Variable', serif;
 
   --sl-color-white: #f8f0df;
   --sl-color-gray-1: #eee4d1;
@@ -41,7 +43,7 @@
   --sl-color-hairline-light: #5b4e49;
   --sl-color-hairline-shade: #171416;
 
-  --sl-font: 'Atkinson Hyperlegible', 'Segoe UI', sans-serif;
+  --sl-font: 'IBM Plex Sans Variable', 'Atkinson Hyperlegible', 'Segoe UI', sans-serif;
   --sl-font-mono: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
   --sl-content-width: 48rem;
 }
@@ -54,8 +56,8 @@
   --shop-herb: #286a5e;
   --shop-amber: #79561a;
   --shop-ink: #322925;
-  --shop-display-font: 'Reggae One', sans-serif;
-  --shop-heading-font: 'M PLUS Rounded 1c', sans-serif;
+  --shop-display-font: 'Labrada Variable', Georgia, serif;
+  --shop-heading-font: 'Labrada Variable', Georgia, serif;
 
   --sl-color-white: #302521;
   --sl-color-gray-1: #40332c;
@@ -126,9 +128,31 @@ div.header > div:nth-child(2) {
 }
 
 .site-title {
+  color: var(--shop-copper);
+  background-image: linear-gradient(
+    105deg,
+    var(--shop-herb) 0%,
+    var(--shop-amber) 52%,
+    var(--shop-copper) 100%
+  );
+  background-clip: text;
   font-family: var(--shop-display-font);
-  font-weight: 400;
-  letter-spacing: 0.015em;
+  font-weight: 900;
+  letter-spacing: 0.035em;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: filter 160ms ease;
+  filter: drop-shadow(0 1px 0 color-mix(in srgb, var(--shop-ink) 28%, transparent));
+}
+
+.site-title:hover {
+  filter: drop-shadow(0 0 0.45rem color-mix(in srgb, var(--shop-bow) 38%, transparent));
+}
+
+.site-title:focus-visible {
+  border-radius: 0.15em;
+  outline: 2px solid var(--shop-copper);
+  outline-offset: 4px;
 }
 
 .right-sidebar-panel h2 {
@@ -299,12 +323,14 @@ div.header > div:nth-child(2) {
 }
 
 .capstone-hero,
-.getting-started-hero {
+.getting-started-hero,
+.webcraft-lesson-figure {
   margin-block: 1.5rem 2rem;
 }
 
 .capstone-hero img,
-.getting-started-hero img {
+.getting-started-hero img,
+.webcraft-lesson-figure img {
   display: block;
   width: 100%;
   height: auto;
@@ -313,7 +339,8 @@ div.header > div:nth-child(2) {
 }
 
 .capstone-hero figcaption,
-.getting-started-hero figcaption {
+.getting-started-hero figcaption,
+.webcraft-lesson-figure figcaption {
   margin-block-start: 0.5rem;
   color: var(--sl-color-gray-2);
   font-size: var(--sl-text-sm);
@@ -391,11 +418,23 @@ div.header > div:nth-child(2) {
 }
 
 .starlight-aside__title {
+  font-family: var(--shop-accent-font);
   letter-spacing: 0.015em;
 }
 
 .sl-markdown-content {
   line-height: 1.8;
+}
+
+.sl-markdown-content .section-brief {
+  margin-block: -0.45rem 1rem;
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-sm);
+  line-height: 1.55;
+}
+
+.sl-markdown-content .section-brief strong {
+  color: var(--sl-color-text-accent);
 }
 
 .sl-markdown-content h2 {

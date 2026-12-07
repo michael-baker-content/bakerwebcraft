@@ -1,6 +1,6 @@
 ---
 title: Ready to Deploy. Ready to Trust?
-description: Ari's deployment says Ready, but the cancellation flow is untested. Record deployed behavior, evidence, limits, and next steps.
+description: Afi's deployment says Ready, but the cancellation flow is untested. Record deployed behavior, evidence, limits, and next steps.
 sidebar:
   label: Ready to deploy. Ready to trust?
   order: 6
@@ -10,7 +10,7 @@ import StepTrack from '../../components/course-illustrations/StepTrack.astro';
 import { Steps } from '@astrojs/starlight/components';
 import ScenarioCheck from '../../components/ScenarioCheck.astro';
 
-Ari pushes a fix for Workshop Desk's seat count. The host reports the deployment is Ready, but Ari hasn't tried a registration or cancellation on the deployed site. The release may be deployed; Ari still needs evidence that the user flow works and a handoff that records what remains unknown.
+Afi pushes a fix for Workshop Desk's seat count. The host reports the deployment is Ready, but Afi hasn't tried a registration or cancellation on the deployed site. The release may be deployed; Afi still needs evidence that the user flow works and a handoff that records what remains unknown.
 
 ## Track the states separately
 
@@ -32,7 +32,7 @@ For every important change, keep a short release record:
 These states answer different questions. Include the branch, commit, environment, identity, check performed, result, and limit whenever you record a verification.
 
 :::note[Sketchlet stack connection]
-Sketchlet's release evidence joins the Git commit, the Vercel deployment, the matching Neon and storage environment, and the live free-draw check. Ari asks whether Vercel's `Ready` status is enough to close the Workshop Desk release. It confirms deployment status, but does not establish that the cancellation flow, database update, or email path works. Record the deployment and each check separately.
+Sketchlet's release evidence joins the Git commit, the Vercel deployment, the matching Neon and storage environment, and the live free-draw check. Afi asks whether Vercel's `Ready` status is enough to close the Workshop Desk release. It confirms deployment status, but does not establish that the cancellation flow, database update, or email path works. Record the deployment and each check separately.
 :::
 
 <StepTrack
@@ -48,11 +48,15 @@ Sketchlet's release evidence joins the Git commit, the Vercel deployment, the ma
   ]}
 />
 
+<p className="section-brief"><strong>In brief:</strong> Keep local, committed, pushed, deployed, and verified as distinct release states with different evidence.</p>
+
 ## Give screenshots enough context to travel
 
-The timed-gallery capture in [lesson 3](/03-evidence-and-tests/) shows one public view. If Ari attaches a similar screenshot to a release handoff, the note should identify the page and environment, the deployment or commit reviewed, the viewport when layout matters, the action taken, and the result. It should also state what the image cannot show, such as database persistence, permissions, or untested states.
+The timed-gallery capture in [lesson 3](/03-evidence-and-tests/) shows one public view. If Afi attaches a similar screenshot to a release handoff, the note should identify the page and environment, the deployment or commit reviewed, the viewport when layout matters, the action taken, and the result. It should also state what the image cannot show, such as database persistence, permissions, or untested states.
 
 A screenshot without that context can become detached from the release it was meant to document. Pair visual evidence with the focused browser, database, and deployment checks that support the rest of the claim.
+
+<p className="section-brief"><strong>In brief:</strong> Label captures with the release, environment, viewport, action, and limits they document.</p>
 
 ## Use a release card around the familiar workflow
 
@@ -69,6 +73,8 @@ A screenshot without that context can become detached from the release it was me
 
 </Steps>
 
+<p className="section-brief"><strong>In brief:</strong> Wrap the familiar edit-and-publish process in a practical sequence of safety checks and recorded decisions.</p>
+
 ## Treat credential exposure as its own work item
 
 In the Sketchlet session, an assistant instruction assumed that a PowerShell secret-entry option masked input when it did not. A Production owner connection was pasted into chat. The assistant should have established the shell behavior first and requested only a sanitized success line, not a transcript after secret entry.
@@ -79,11 +85,13 @@ The original handoff did not document the later live checks or owner-password ro
 Stop sharing the value, identify which provider credential was exposed without copying it, coordinate any needed invalidation with its consumers, and record what was actually done. Clearing a shell variable is not the same as rotating the credential. The [OWASP Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html) covers credential rotation and revocation approaches; the provider's own instructions determine the exact steps for a specific credential.
 :::
 
+<p className="section-brief"><strong>In brief:</strong> Distinguish removing a local copy from invalidating or rotating an exposed provider credential.</p>
+
 ## Close with a useful handoff
 
 <ScenarioCheck
   id="lesson-5-check"
-  question="Ari's Preview is Ready, and the handoff includes a screenshot of the cancellation message. What makes the verification claim actionable?"
+  question="Afi's Preview is Ready, and the handoff includes a screenshot of the cancellation message. What makes the verification claim actionable?"
   answer="record"
   correctFeedback="Correct. Link the capture to the deployment and record the tested flow, environment, identity, result, and limits; a screenshot of the message does not show the stored seat or refund state."
   options={[
@@ -109,3 +117,5 @@ A digital-download shop should separately verify its sandbox purchase flow and t
 :::
 
 **Course takeaway:** Keep add, commit, and push. Add only the checks needed to connect the code to its database, storage, identity, and users, then write down exactly what those checks established.
+
+<p className="section-brief"><strong>In brief:</strong> Leave another maintainer a clear record of what shipped, what was checked, what remains uncertain, and what happens next.</p>

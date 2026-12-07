@@ -1,6 +1,6 @@
 ---
 title: A Green Check Doesn’t Prove the Release Works
-description: A mock passes and deployment is Ready. Match each signal to what it proves, then find the gap Ari still needs to test.
+description: A mock passes and deployment is Ready. Match each signal to what it proves, then find the gap Afi still needs to test.
 sidebar:
   label: What does the green check prove?
   order: 4
@@ -10,7 +10,7 @@ import EvidenceMatrix from '../../components/course-illustrations/EvidenceMatrix
 import ScenarioCheck from '../../components/ScenarioCheck.astro';
 import ScreenshotFigure from '../../components/ScreenshotFigure.astro';
 
-Ari writes a browser test for Workshop Desk's cancellation form and sees it pass because the test substitutes a successful API response. The test hasn't connected to a database, so Ari still doesn't know whether the seat count changes or whether the app's restricted login can write it. "The tests passed" is incomplete: which tests, against which identity and environment, and what do they establish?
+Afi writes a browser test for Workshop Desk's cancellation form and sees it pass because the test substitutes a successful API response. The test hasn't connected to a database, so Afi still doesn't know whether the seat count changes or whether the app's restricted login can write it. "The tests passed" is incomplete: which tests, against which identity and environment, and what do they establish?
 
 ## Use a ladder of evidence
 
@@ -47,7 +47,7 @@ This live gallery capture gives a narrow, concrete example of a user-facing resu
 />
 
 :::note[Sketchlet stack connection]
-Sketchlet's browser/API checks used Playwright mocks, while its permission checks used the restricted PostgreSQL runtime role on an isolated Neon branch. Ari asks how to tell whether a SQL check is using the app's restricted role. Start by identifying the current role and checking one required privilege; PostgreSQL documents these [system-information and privilege-inquiry functions](https://www.postgresql.org/docs/current/functions-info.html):
+Sketchlet's browser/API checks used Playwright mocks, while its permission checks used the restricted PostgreSQL runtime role on an isolated Neon branch. Afi asks how to tell whether a SQL check is using the app's restricted role. Start by identifying the current role and checking one required privilege; PostgreSQL documents these [system-information and privilege-inquiry functions](https://www.postgresql.org/docs/current/functions-info.html):
 
 ```sql
 SELECT current_user;
@@ -69,11 +69,15 @@ Replace the example table with one from the test schema. These queries identify 
   ]}
 />
 
+<p className="section-brief"><strong>In brief:</strong> Match each kind of check to the claims it can support and the questions it cannot answer alone.</p>
+
 ## Tests can preserve the wrong assumption
 
 When Sketchlet's 24-color palette was reordered, the UI correctly selected Plum in the tested interaction. An existing scrolling test still assumed Black would be the last color. The first browser run reported 153 passing, one skipped, and two failing tests. The failure exposed an old test assumption, not evidence that the palette selected the wrong color.
 
 The test assumption was corrected, and targeted reruns passed. The unit run reported 139 passing with two optional database tests skipped. The build succeeded. These results are useful when stated with their scope; they should not be compressed into “all behavior is proven.”
+
+<p className="section-brief"><strong>In brief:</strong> A passing test can repeat an incorrect rule, so verify that its expected behavior matches the product decision.</p>
 
 ## Check a changed boundary, not every imaginable feature
 
@@ -89,6 +93,8 @@ Read the first actionable error. A missing browser, unrelated test file, or abse
 :::tip[Another example]
 In an inventory app, test that a stock adjustment persists separately from the label that reports it.
 :::
+
+<p className="section-brief"><strong>In brief:</strong> Focus testing on the changed boundary and the risks it can affect instead of trying to test everything.</p>
 
 ## Try it on your own release
 
@@ -117,3 +123,4 @@ For each release claim, record the result in this form:
 
 **Takeaway:** Tests are evidence with a scope. Name the scope whenever you share the result.
 
+<p className="section-brief"><strong>In brief:</strong> State a release claim, name its supporting evidence, and be explicit about its limits.</p>

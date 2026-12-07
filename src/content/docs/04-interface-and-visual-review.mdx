@@ -1,6 +1,6 @@
 ---
 title: Tell People What Actually Happened
-description: Ari's attendee sees “You’re all set” while a refund is pending. Write accurate status messages and review controls for clarity and access.
+description: Afi's attendee sees “You’re all set” while a refund is pending. Write accurate status messages and review controls for clarity and access.
 sidebar:
   label: Tell people what happened
   order: 5
@@ -11,13 +11,15 @@ import AccessibleVideo from '../../components/AccessibleVideo.astro';
 import ScenarioCheck from '../../components/ScenarioCheck.astro';
 import ScreenshotFigure from '../../components/ScreenshotFigure.astro';
 
-A Workshop Desk attendee cancels on a phone and sees “You're all set,” even though the refund is still pending. Ari wants to make the result easier to understand without promising that money has already been returned. Sketchlet's brush control offers a related interface challenge: improve visibility and feedback while preserving the user's chosen ink and size.
+A Workshop Desk attendee cancels on a phone and sees “You're all set,” even though the refund is still pending. Afi wants to make the result easier to understand without promising that money has already been returned. Sketchlet's brush control offers a related interface challenge: improve visibility and feedback while preserving the user's chosen ink and size.
 
 ## Make action feedback match the rule
 
 Sketchlet's moderation logic already kept drawing visibility and report status independent. The UI correction in [lesson 1](/01-model-behavior/) brought its success message in line with that behavior, including when an administrator reviewed an already-resolved report.
 
 That is a small change with a clear purpose: say what this action changed, and do not claim that it changed another state.
+
+<p className="section-brief"><strong>In brief:</strong> Make confirmation text report exactly what the action changed and avoid implying a separate state changed too.</p>
 
 ## Keep the chosen ink visible
 
@@ -47,7 +49,7 @@ The same control behavior is used in desktop, mobile, and full-screen layouts. T
   position="center 48%"
 />
 
-Ari's question for Workshop Desk is whether the confirmation can say the cancellation is complete when the refund is still pending. It should name the state that actually changed and state what remains pending, with the same information available to keyboard and screen-reader users. For example: “Your reservation is cancelled. Your refund is pending.”
+Afi's question for Workshop Desk is whether the confirmation can say the cancellation is complete when the refund is still pending. It should name the state that actually changed and state what remains pending, with the same information available to keyboard and screen-reader users. For example: “Your reservation is cancelled. Your refund is pending.”
 
 For an accessibility review, WCAG 2.2 explains the [Keyboard criterion](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) and [Non-text Contrast criterion](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). These are useful criteria to check against the rendered control; passing a few browser checks by itself does not establish conformance.
 
@@ -58,6 +60,8 @@ For an accessibility review, WCAG 2.2 explains the [Keyboard criterion](https://
   selectedInk="Plum"
   layouts={['Desktop', 'Phone', 'Full screen']}
 />
+
+<p className="section-brief"><strong>In brief:</strong> Improve the brush control's contrast and feedback without changing the color the user selected.</p>
 
 <h2>Optional video embed example</h2>
 
@@ -81,6 +85,10 @@ For any video that teaches required material, check its accessibility before pub
 
 The [W3C captions guidance](https://www.w3.org/WAI/media/av/captions/) explains what captions need to convey; its [transcript guidance](https://www.w3.org/WAI/media/av/transcripts/) describes basic and descriptive transcripts. YouTube supports a preferred caption language for its embedded player, but that setting cannot create or verify a caption track ([player parameters](https://developers.google.com/youtube/player_parameters)).
 
+<p className="section-brief"><strong>In brief:</strong> Provide accurate captions, useful transcripts, and equivalent written directions for required video material.</p>
+
+<p className="section-brief"><strong>In brief:</strong> This optional example shows how a video embed sits within the course page.</p>
+
 ## Automated checks did not judge the spacing
 
 Browser checks covered contrast, size feedback, brush shapes, eraser-size memory, keyboard behavior, and synchronization across layouts. After visual review found the thumb too close to the lower boundary, it was reduced from 24px to 20px and recentered. The slider's interaction area stayed unchanged.
@@ -92,6 +100,8 @@ Each result answers a different question. The browser checks cover selected beha
 :::tip[Another example]
 In a membership directory, hiding a profile should not tell the member that their account was deleted.
 :::
+
+<p className="section-brief"><strong>In brief:</strong> Separate what automated checks confirm from what visual review and live inspection can reveal.</p>
 
 ## Try it on your own control
 
@@ -116,3 +126,4 @@ Pick a control whose appearance changes with user data, such as a selected color
 
 **Takeaway:** Good interface checks preserve meaning as well as appearance. Do not change user data just to make a preview easier to see.
 
+<p className="section-brief"><strong>In brief:</strong> Review one changing control for contrast, keyboard and touch use, and responsive behavior.</p>

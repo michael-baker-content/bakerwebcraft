@@ -1,6 +1,6 @@
 ---
 title: A Preview Isn’t Safe Just Because It’s a Preview
-description: Ari finds live registrations and real email in Preview. Map separate services, identities, and least-privilege access.
+description: Afi finds live registrations and real email in Preview. Map separate services, identities, and least-privilege access.
 sidebar:
   label: Make Preview safe
   order: 3
@@ -11,7 +11,7 @@ import { Steps } from '@astrojs/starlight/components';
 import ScenarioCheck from '../../components/ScenarioCheck.astro';
 import ScreenshotFigure from '../../components/ScreenshotFigure.astro';
 
-Ari opens Workshop Desk's Preview to reproduce the cancellation problem, then notices it uses live registration data and sends real confirmation emails. Ari pauses before trying again. A safe Preview needs separate connections for the database, storage, sign-in, and other services—not just a different deployment URL.
+Afi opens Workshop Desk's Preview to reproduce the cancellation problem, then notices it uses live registration data and sends real confirmation emails. Afi pauses before trying again. A safe Preview needs separate connections for the database, storage, sign-in, and other services—not just a different deployment URL.
 
 ## Two database roles, two jobs
 
@@ -22,6 +22,8 @@ Testing as the owner can hide a permission problem. A query may succeed because 
 :::caution[Keep tests isolated]
 Never point a fixture or permission-probing script at Production. Use a disposable database and storage that are separate from live resources. A Neon branch separates database changes, but it can still contain copied Production records. If those records include personal data, start from an appropriately anonymized branch; Neon describes this option in its [development branching guide](https://neon.com/branching/branching-workflows-for-development).
 :::
+
+<p className="section-brief"><strong>In brief:</strong> Distinguish the powerful identity used for migrations from the limited identity used by the running app.</p>
 
 ## Make an environment map
 
@@ -43,7 +45,7 @@ Write the mapping before entering values into a hosting dashboard. Record names 
 This map makes a dangerous mismatch easier to see, such as a test database paired with Production storage or Preview OAuth credentials saved as Production settings.
 
 :::note[Sketchlet stack connection]
-Sketchlet's Vercel Preview settings need to point to its isolated Neon test branch and restricted runtime role. Ari asks whether a Vercel Preview deployment is isolated automatically. No: its settings determine which resources it connects to. Point Workshop Desk's Preview database variable to its Neon test branch, then separately map email and any storage or sign-in services; a branch does not isolate those other services.
+Sketchlet's Vercel Preview settings need to point to its isolated Neon test branch and restricted runtime role. Afi asks whether a Vercel Preview deployment is isolated automatically. No: its settings determine which resources it connects to. Point Workshop Desk's Preview database variable to its Neon test branch, then separately map email and any storage or sign-in services; a branch does not isolate those other services.
 
 ```text
 Vercel Preview     -> Neon test branch + restricted test role
@@ -81,6 +83,8 @@ Neon's [branching workflow guide](https://neon.com/branching/branching-workflows
   migrationNote="Separate from the runtime login; used deliberately in each environment."
 />
 
+<p className="section-brief"><strong>In brief:</strong> Record which services and identities Preview and Production use without exposing credential values.</p>
+
 ## Set up Preview in dependency order
 
 In this project, Vercel needed to know about the Git branch before it would accept settings scoped to that named branch. Use this order:
@@ -102,11 +106,15 @@ Selecting both general Preview and the named branch briefly created duplicate va
 A small online shop should keep payment-provider test credentials in Preview and live credentials in Production.
 :::
 
+<p className="section-brief"><strong>In brief:</strong> Configure branch-specific Preview settings in an order that the hosting platform can recognize and verify.</p>
+
 ## Keep secret handling boring
 
 The assistant assumed a PowerShell input option masked a secret. It did not in the user's shell. That instruction design contributed to a Production owner connection being pasted into chat. The safer process is to establish the shell first, test secret entry with dummy data, and request only a specific sanitized result.
 
 Use descriptive labels for each credential's purpose: test database owner, Production runtime, or Production OAuth client secret. Check whether a value is present without printing it. Clearing a local variable removes one copy from the current process; it does not invalidate the provider credential.
+
+<p className="section-brief"><strong>In brief:</strong> Choose a safe shell workflow, label credentials clearly, and request only sanitized evidence.</p>
 
 ## Trace user data across identities
 
@@ -119,6 +127,8 @@ Deployment environments are one boundary; user identity is another. Sketchlet's 
   frame="portrait"
   position="center 62%"
 />
+
+<p className="section-brief"><strong>In brief:</strong> Treat guest-to-account data transfer as an explicit user journey, separate from deployment isolation.</p>
 
 ## Try it on your own site
 
@@ -138,3 +148,4 @@ Make a Preview/Production map for your app. For each resource, write the environ
 
 **Takeaway:** Environment isolation and least privilege turn a vague “safe Preview” into a set of concrete connections you can check.
 
+<p className="section-brief"><strong>In brief:</strong> Build a resource map for your own site and identify how each setting will be checked.</p>
