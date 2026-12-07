@@ -13,13 +13,13 @@ export default defineConfig({
       description:
         "Practical web-building classes, from foundational skills to safer websites and dependable releases.",
       editLink: {
-        baseUrl: 'https://github.com/michael-baker-content/starlight-docs/edit/main/',
+        baseUrl: 'https://github.com/michael-baker-content/bakerwebcraft/edit/main/',
       },
       social: [
         {
           icon: 'github',
           label: 'GitHub',
-          href: 'https://github.com/michael-baker-content/starlight-docs',
+          href: 'https://github.com/michael-baker-content/bakerwebcraft',
         },
       ],
       components: {

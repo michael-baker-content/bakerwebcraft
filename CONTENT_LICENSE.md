@@ -14,7 +14,7 @@ Code in documentation examples is covered by the repository's [MIT License](LICE
 
 ## Attribution
 
-When reusing or adapting covered content, credit Michael Baker, identify the source as the [Starlight Docs repository](https://github.com/michael-baker-content/starlight-docs), link to [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and indicate whether changes were made. For example:
+When reusing or adapting covered content, credit Michael Baker, identify the source as the [Webcraft repository](https://github.com/michael-baker-content/bakerwebcraft), link to [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and indicate whether changes were made. For example:
 
 > Adapted from “Practical Security for Solo Website Owners” by Michael Baker, licensed under CC BY 4.0. Changes were made.
 

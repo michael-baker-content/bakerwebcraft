@@ -1,6 +1,6 @@
-# Advanced Starlight Starter: 1.0 direction
+# Webcraft Starlight Starter: development roadmap
 
-**Status:** working prototype deployed from `starter-template/` to GitHub Pages. It remains nested in the course repository and is not yet a standalone 1.0 release. This file records the direction and readiness criteria.
+**Status:** usable, evolving starter with a public GitHub Pages preview. It is maintained in `starter-template/` within the Webcraft repository. This roadmap records the audience, quality bar, and work needed for a durable community resource; the project is independent and is not an official Starlight distribution.
 
 ## Positioning
 
@@ -16,7 +16,7 @@ The goal is a community-built, copyable starter for people who want to move beyo
 
 This separation gives users a clean starting point while keeping the detailed course, screenshots, and product history intact as a working reference.
 
-For the prototype phase, the course stays on Netlify and a dedicated GitHub Actions workflow publishes only `starter-template/` to this repository's GitHub Pages site. The workflow lives in the repository root, outside the starter, so the template remains portable and can later be extracted without carrying this deployment configuration.
+While the starter remains in this repository, the Webcraft site publishes on Netlify and a dedicated GitHub Actions workflow publishes only `starter-template/` to GitHub Pages. The workflow stays outside the starter so the folder remains portable and can be extracted later without carrying this repository's deployment configuration.
 
 ## Feature layers
 
@@ -49,13 +49,13 @@ The starter should build without credentials, accounts, a database, or a particu
 
 ## Suggested starter contents
 
-1. A generic landing page and a few short Markdown guides. **Prototyped** in `starter-template/src/content/docs/`.
-2. One page that demonstrates built-in Starlight features before adding custom components. **Prototyped** in the landing and getting-started pages.
-3. An "extensions" section with the optional MDX examples and their source files. **Prototyped** in `starter-template/src/content/docs/extensions/` and `starter-template/src/components/`.
-4. A short setup guide explaining the baseline and the added libraries. **Prototyped** in `starter-template/README.md` and the getting-started page.
-5. A quality guide with link validation, browser checks, accessibility limits, and instructions for removing each optional layer. **Prototyped** in the quality-checks page and browser suite.
+1. A generic landing page and a few short Markdown guides. **Included** in `starter-template/src/content/docs/`.
+2. One page that demonstrates built-in Starlight features before adding custom components. **Included** in the landing and getting-started pages.
+3. An "extensions" section with optional MDX examples and their source files. **Included** in `starter-template/src/content/docs/extensions/` and `starter-template/src/components/`.
+4. A short setup guide explaining the baseline and added libraries. **Included** in `starter-template/README.md` and the getting-started page.
+5. A quality guide with link validation, browser checks, accessibility limits, and instructions for removing each optional layer. **Included** in the quality-checks page and browser suite.
 
-This is a reviewable scaffold, not yet a released or extracted template. Its next step is to install and build it from inside `starter-template/`, run its browser checks, and refine any version or content issues before extracting it into a standalone repository.
+The preview is usable, while a standalone 1.0 release remains a future milestone. Continue refining the starter's documentation, compatibility notes, and maintenance expectations before deciding whether to extract it into its own repository.
 
 ## Discovery and submission
 

@@ -34,7 +34,7 @@ jobs:
           node-version: 24
         env:
           SITE: https://michael-baker-content.github.io
-          BASE_PATH: /starlight-docs
+          BASE_PATH: /bakerwebcraft
 
   deploy:
     needs: build
