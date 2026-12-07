@@ -5,7 +5,7 @@ An experimental Astro Starlight starter for documentation sites that need more t
 | Explore | Link |
 | --- | --- |
 | Starter preview | [michael-baker-content.github.io/starlight-docs](https://michael-baker-content.github.io/starlight-docs/) |
-| Live course example | [Practical Security for Solo Website Owners](https://astro-starlight-social-drawing-course.netlify.app/) |
+| Live course site | [Webcraft](https://bakerwebcraft.com/) |
 | Starter setup | [starter-template/README.md](starter-template/README.md) |
 | Starlight documentation | [starlight.astro.build](https://starlight.astro.build/) |
 
@@ -73,7 +73,7 @@ Automated accessibility checks catch some regressions; they do not certify WCAG 
 
 ## Hosting
 
-- The root course deploys to [Netlify](https://astro-starlight-social-drawing-course.netlify.app/).
+- The root course deploys to [bakerwebcraft.com](https://bakerwebcraft.com/) on Netlify.
 - The starter deploys to [GitHub Pages](https://michael-baker-content.github.io/starlight-docs/) through [`.github/workflows/deploy-starter.yml`](.github/workflows/deploy-starter.yml). That workflow builds only `starter-template/`.
 
 ## License

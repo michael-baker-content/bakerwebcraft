@@ -4,7 +4,7 @@ import starlightLinksValidator from 'starlight-links-validator';
 import starlightVideos from 'starlight-videos';
 
 export default defineConfig({
-  site: process.env.URL || 'https://astro-starlight-social-drawing-course.netlify.app',
+  site: 'https://bakerwebcraft.com',
   integrations: [
     starlight({
       title: 'Webcraft',
